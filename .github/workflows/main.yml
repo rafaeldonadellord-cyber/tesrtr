@@ -30,7 +30,7 @@ jobs:
         env:
           PICKSCAN_WEB: docs
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: python3 scanner.py --once
+        run: python3 scan.py --once
 
       - name: Sauver la base
         if: always() && hashFiles('pickscan.db') != ''
