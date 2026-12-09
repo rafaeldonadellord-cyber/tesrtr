@@ -234,6 +234,8 @@ def position_pnl(p):
     if p.get("total_pnl") is not None: return fnum(p["total_pnl"])
     return fnum(p.get("realized_pnl")) + fnum(p.get("unrealized_pnl"))
 
+STATS_VERSION = 2   # changer ce numéro force la ré-analyse de tous les wallets
+
 def wallet_stats(rows, minfo=None):
     """Résumé de l'historique SPORT : n paris, réussite, réussite attendue (prix moyen payé), edge, ROI,
     mise habituelle, part des matchs joués des deux côtés, ensemble des paris (pour détecter les jumeaux)."""
@@ -246,14 +248,16 @@ def wallet_stats(rows, minfo=None):
         if minfo is not None and not is_sport(minfo.get(cond), p.get("slug")): continue
         by_cond.setdefault(cond, set()).add(tok)
         price = fnum(p.get("avg_price"))
-        cost = fnum(p.get("total_cost_usdc")) or fnum(p.get("total_size")) * price
+        # coût = parts achetées sur toute la vie de la position x prix moyen d'achat.
+        # (total_cost_usdc peut ne refléter que le reste en portefeuille après des ventes -> ROI absurdes)
+        cost = fnum(p.get("total_size")) * price or fnum(p.get("total_cost_usdc"))
         if cost < 1: continue
         bets.append((cost, position_pnl(p), price if 0 < price < 1 else None))
     n = len(bets)
     both = sum(1 for t in by_cond.values() if len(t) > 1) / len(by_cond) if by_cond else 0.0
     tokens = set().union(*by_cond.values()) if by_cond else set()
     if not n:
-        return dict(n=0, wins=0, winrate=None, expected=None, edge=None, roi=None, median_stake=None, both=both, tokens=tokens)
+        return dict(n=0, wins=0, winrate=None, expected=None, edge=None, roi=None, median_stake=None, both=both, tokens=tokens, v=STATS_VERSION)
     wins = sum(1 for _, pl, _ in bets if pl > 0)
     priced = [(pl, pr) for _, pl, pr in bets if pr]
     expected = sum(pr for _, pr in priced) / len(priced) if priced else None
@@ -261,7 +265,7 @@ def wallet_stats(rows, minfo=None):
     total_cost = sum(c for c, _, _ in bets)
     return dict(n=n, wins=wins, winrate=wins / n, expected=expected, edge=edge,
                 roi=sum(pl for _, pl, _ in bets) / total_cost if total_cost else None,
-                median_stake=statistics.median(c for c, _, _ in bets), both=both, tokens=tokens)
+                median_stake=statistics.median(c for c, _, _ in bets), both=both, tokens=tokens, v=STATS_VERSION)
 
 def is_market_maker(st):
     if st["both"] > CFG["MAX_BOTH_SIDES"]: return True
@@ -450,7 +454,8 @@ def refresh_wallets(con, deadline=None):
             board_ts = now
             print(f"Classement récupéré en {time.time() - t0:.1f} s : {len(keep)} wallets rentables (mois ET à vie).")
     board = [dict(r) for r in con.execute("SELECT * FROM board ORDER BY rank")]
-    done = {r["addr"]: r["analyzed"] for r in con.execute("SELECT addr, analyzed FROM wstat")}
+    done = {r["addr"]: (r["analyzed"] if json.loads(r["stats"]).get("v") == STATS_VERSION else 0)
+            for r in con.execute("SELECT addr, analyzed, stats FROM wstat")}
     todo = [b["addr"] for b in board if (done.get(b["addr"]) or 0) < board_ts - 60]
     if todo:
         print(f"Analyse de l'historique sport ({CFG['HISTORY_DAYS']} j) : {len(board) - len(todo)}/{len(board)} wallets déjà à jour, "
