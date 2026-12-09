@@ -1,0 +1,281 @@
+[
+{
+"id": "ucl-ars-rma-2026-12-09|70916907309983952558241461796695870993449464490394563339293711266521843655214",
+"created": 1796803495.8041363,
+"title": "Will Arsenal FC win on 2026-12-09?",
+"outcome": "No",
+"token": "70916907309983952558241461796695870993449464490394563339293711266521843655214",
+"cond": "0x36cae7ae334e59325697e8f9bc06474c435e28ac3ff4656b07086cfedcd73a0a",
+"entry": 0.57,
+"n_wallets": 1,
+"stake": 85499.97455203929,
+"confidence": 30.9,
+"details": [
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 44.1,
+"stake": 85500,
+"ratio": 172.63,
+"share": 0.77,
+"winrate": 0.3701615933859451,
+"n": 2661,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1796846400.0,
+"close": 0.5700001118,
+"close_ts": 1796804853.6458406
+},
+{
+"id": "nba-sas-mem-2026-12-08|770565515097376804376960993388940791748335569969820716268893470647740530688",
+"created": 1796768400.2755034,
+"title": "Spurs vs. Grizzlies",
+"outcome": "Spurs",
+"token": "770565515097376804376960993388940791748335569969820716268893470647740530688",
+"cond": "0x01b41fe77b27479c250814d7bf4020a3d8000000000000000000000000000000",
+"entry": 0.7799999891,
+"n_wallets": 2,
+"stake": 138190.10045699662,
+"confidence": 40.4,
+"details": [
+{
+"w": "0x5e6e2c3f06686f2607b86c90e35f536e81a1be00",
+"name": "shekelmeister",
+"score": 44.1,
+"stake": 21482,
+"ratio": 47.44,
+"share": 0.99,
+"winrate": 0.48849557522123893,
+"n": 565,
+"twin": false
+},
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 44.0,
+"stake": 116708,
+"ratio": 238.76,
+"share": 1.0,
+"winrate": 0.37039819684447783,
+"n": 2662,
+"twin": false
+}
+],
+"status": "done",
+"final": 1.0,
+"profit": 2.820512999671272,
+"settled": 1796796350.7833557,
+"game_start": 1796783400.0,
+"close": 0.7799999282,
+"close_ts": 1796768710.5751565
+},
+{
+"id": "ucl-fcb-mnc-2026-12-08|49238889836327974925630023294643625210614445858635720833845399479548862292968",
+"created": 1796759768.096101,
+"title": "Will FC Barcelona win on 2026-12-08?",
+"outcome": "Yes",
+"token": "49238889836327974925630023294643625210614445858635720833845399479548862292968",
+"cond": "0x7f445846e3430abfe555e4b1440e1a4ea3784b04cd5350c2afdf3e5ecbe6664e",
+"entry": 0.47,
+"n_wallets": 2,
+"stake": 42974.92,
+"confidence": 45.0,
+"details": [
+{
+"w": "0xfea31bc088000ff909be1dfd8d0e3f2c7ef2d227",
+"name": "ndb1",
+"score": 56.7,
+"stake": 19475,
+"ratio": 8.49,
+"share": 1.0,
+"winrate": 0.5333333333333333,
+"n": 300,
+"twin": false
+},
+{
+"w": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
+"name": "CUTJALENHURTS",
+"score": 41.3,
+"stake": 23500,
+"ratio": 42.7,
+"share": 0.95,
+"winrate": 0.4564178006620081,
+"n": 2719,
+"twin": false
+}
+],
+"status": "done",
+"final": 1.0,
+"profit": 11.27659574468085,
+"settled": 1796767778.8132079,
+"game_start": 1796760000.0,
+"close": 0.47,
+"close_ts": 1796759768.097882
+},
+{
+"id": "nba-bos-atl-2026-12-08|560863566355049568443977667696095332422316903206076353499000464451345317889",
+"created": 1796759451.7393565,
+"title": "Celtics vs. Hawks: O/U 214.5",
+"outcome": "Under",
+"token": "560863566355049568443977667696095332422316903206076353499000464451345317889",
+"cond": "0x013d7001e673ebf7cbbc369115e72d1bcf000000000000000000000000000000",
+"entry": 0.42,
+"n_wallets": 1,
+"stake": 53766.90775691185,
+"confidence": 42.7,
+"details": [
+{
+"w": "0x48713ebe39923939aeb7de85b225092808b1950b",
+"name": "flimsydragon5514",
+"score": 77.2,
+"stake": 53767,
+"ratio": 87.68,
+"share": 1.0,
+"winrate": 0.6875,
+"n": 16,
+"twin": false
+}
+],
+"status": "done",
+"final": 1.0,
+"profit": 13.80952380952381,
+"settled": 1796790054.0233111,
+"game_start": 1796774400.0,
+"close": 0.44,
+"close_ts": 1796768710.5751565
+},
+{
+"id": "ucl-fcb-mnc-2026-12-08|69797344484268381866630941380962699761857874699734539416457294627097787654983",
+"created": 1796759451.4753208,
+"title": "Will FC Barcelona vs. Manchester City FC end in a draw?",
+"outcome": "No",
+"token": "69797344484268381866630941380962699761857874699734539416457294627097787654983",
+"cond": "0xe5fe7bdafb27515b516845fde46f19c69e0415b5b3b35ac17cd3409950c331f1",
+"entry": 0.7600000008,
+"n_wallets": 1,
+"stake": 214307.4179658442,
+"confidence": 27.9,
+"details": [
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 44.0,
+"stake": 214307,
+"ratio": 438.42,
+"share": 0.87,
+"winrate": 0.37039819684447783,
+"n": 2662,
+"twin": false
+}
+],
+"status": "done",
+"final": 1.0,
+"profit": 3.15789472299169,
+"settled": 1796767778.5738587,
+"game_start": 1796760000.0,
+"close": 0.76,
+"close_ts": 1796759768.097882
+},
+{
+"id": "ucl-mnu-rbl-2026-12-08|82231829453023483086079936218981576580939304696223882024428706368925176220500",
+"created": 1796759451.211691,
+"title": "Will Manchester United FC win on 2026-12-08?",
+"outcome": "No",
+"token": "82231829453023483086079936218981576580939304696223882024428706368925176220500",
+"cond": "0x2248cf0a75cd8101e470e1c3f74c084e73ee6d05c60d5960431b001c9478a1b9",
+"entry": 0.5299999987,
+"n_wallets": 2,
+"stake": 20489.00378572657,
+"confidence": 42.6,
+"details": [
+{
+"w": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+"name": "VeryLucky888",
+"score": 42.4,
+"stake": 5150,
+"ratio": 107.29,
+"share": 0.74,
+"winrate": 0.5013404825737265,
+"n": 1119,
+"twin": false
+},
+{
+"w": "0x051adea0d16c85df8a8a9c7e400e0655905d1db9",
+"name": "LightParadox",
+"score": 37.9,
+"stake": 15339,
+"ratio": 1328.42,
+"share": 0.94,
+"winrate": 0.2662276575729069,
+"n": 2126,
+"twin": false
+}
+],
+"status": "done",
+"final": 1.0,
+"profit": 8.8679245745817,
+"settled": 1796767778.4648128,
+"game_start": 1796760000.0,
+"close": 0.5299999952,
+"close_ts": 1796759768.097882
+},
+{
+"id": "ucl-ast-psg-2026-12-08|19433886358919938754905759794288623170308091484860216790655532107786140784929",
+"created": 1796759450.9814942,
+"title": "Will Paris Saint-Germain FC win on 2026-12-08?",
+"outcome": "No",
+"token": "19433886358919938754905759794288623170308091484860216790655532107786140784929",
+"cond": "0x8798119922c1943d472de4b56e1f55f41376eb49662ba46e03a30718b33fbc1e",
+"entry": 0.5,
+"n_wallets": 3,
+"stake": 274860.12119888555,
+"confidence": 73.2,
+"details": [
+{
+"w": "0xa3358ec2bd77abb2287f8d0db21597fa98cd7624",
+"name": "streajjkti888",
+"score": 79.5,
+"stake": 104205,
+"ratio": 128.78,
+"share": 1.0,
+"winrate": 0.8235294117647058,
+"n": 17,
+"twin": false
+},
+{
+"w": "0xaa6c296af0ceea224b56fb7ee1e9cab1ccabe2d0",
+"name": "ax2026",
+"score": 67.6,
+"stake": 7182,
+"ratio": 927.76,
+"share": 1.0,
+"winrate": 0.20819112627986347,
+"n": 1172,
+"twin": false
+},
+{
+"w": "0x48b2388d57139e5dcb88cf02021ac2ed79b3e84f",
+"name": "Matheobong",
+"score": 61.2,
+"stake": 163473,
+"ratio": 127.02,
+"share": 1.0,
+"winrate": 0.6363636363636364,
+"n": 11,
+"twin": false
+}
+],
+"status": "done",
+"final": 1.0,
+"profit": 10.0,
+"settled": 1796768089.3610616,
+"game_start": 1796760000.0,
+"close": 0.5,
+"close_ts": 1796759768.097882
+}
+]

@@ -1,0 +1,55 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>PickScan FR</title><style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e3e3e3;--ok:#0a7d3b;--ko:#b3261e;--mid:#a86b00;--chip:#f2f2f2}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mut:#999;--line:#333;--ok:#4cd07d;--ko:#ff7b72;--mid:#e0a84a;--chip:#222}}
+body{font:15px system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:16px;max-width:1150px;margin:auto}
+h1{font-size:22px;margin:.2em 0}h2{font-size:17px;margin:1.6em 0 .4em}.mut{color:var(--mut);font-size:13px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.k{border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.k b{display:block;font-size:20px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}.wrap{overflow-x:auto}.ok{color:var(--ok)}.ko{color:var(--ko)}.mid{color:var(--mid)}
+.conf{font-weight:700;font-size:16px}.chip{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 6px;margin:1px 0;font-size:12px}
+.bar{height:6px;border-radius:3px;background:var(--line);width:80px}.bar i{display:block;height:6px;border-radius:3px}
+details summary{cursor:pointer;color:var(--mut);font-size:13px}</style>
+<h1>PickScan FR</h1><div class=mut id=up></div>
+<div class=mut>Paris fictifs (paper). Pas un conseil financier. 18+.</div>
+<details><summary>Comment lire la confiance ?</summary><div class=mut style="margin:.5em 0">
+La <b>confiance</b> est un score (0-100 %) qui combine : le <b>score des wallets</b> qui ont misé (réussite vs cotes, ROI, expérience, profit),
+la <b>taille de leur mise par rapport à leur mise habituelle</b> (×3 = mise 3 fois plus grosse que d'habitude), le <b>nombre de wallets d'accord</b>,
+un éventuel <b>désaccord</b> d'autres wallets suivis et le <b>prix qui a déjà monté</b>.<br>
+Les <b>wallets jumeaux</b> (même personne ou copy-trading) ne comptent que pour un avis ; les <b>teneurs de marché</b> sont exclus.<br>
+Le <b>CLV</b> compare notre cote à la cote juste avant le coup d'envoi : +5 % = on a pris le pari à un meilleur prix que la clôture.
+Si la plupart des picks ont un CLV positif, le signal est bon, même avant d'avoir beaucoup de résultats. C'est l'indicateur le plus fiable à court terme.<br>
+Ce n'est <b>pas</b> une probabilité de gagner : la probabilité implicite du marché, c'est 1 / cote. Le tableau "Est-ce que la confiance marche ?"
+montre, une fois assez de picks réglés, si les tranches hautes gagnent vraiment plus. Attends au moins 30-50 picks par tranche avant de conclure.</div></details>
+<div class=kpis id=k></div>
+<h2>Picks ouverts</h2><div class=wrap><table id=o></table></div>
+<h2>Est-ce que la confiance marche ?</h2><div class=wrap><table id=b></table></div>
+<h2>Résultats</h2><div class=wrap><table id=d></table></div>
+<h2>Wallets notés</h2><div class=mut id=wm></div><div class=wrap><table id=w></table></div>
+<script>
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(n,d=0)=>n==null?'–':Number(n).toLocaleString('fr-CH',{maximumFractionDigits:d,minimumFractionDigits:d});
+const P=(x,d=0)=>x==null?'–':f(x*100,d)+' %';
+const T=(e,h,r)=>e.innerHTML='<tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+(r.length?r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join(''):'<tr><td colspan='+h.length+' class=mut>Rien pour l\'instant</td></tr>');
+const cc=c=>c>=55?'ok':c>=40?'mid':'ko';
+const C=r=>'<span class="conf '+cc(r.confidence)+'">'+f(r.confidence)+' %</span><br><span class=mut>'+E(r.label)+'</span>';
+const S=s=>'<div class=bar><i style="width:'+Math.max(0,Math.min(100,s))+'%;background:var(--'+(s>=60?'ok':s>=40?'mid':'ko')+')"></i></div>'+f(s);
+const W=d=>d.map(x=>'<span class=chip>'+E(x.name&&x.name.length<30?x.name:x.w.slice(0,8)+'…')+' · score '+f(x.score)+
+  ' · '+(x.ratio>=1?'×'+f(x.ratio,1):'×'+f(x.ratio,2))+' d\'habitude · $'+f(x.stake)+(x.winrate!=null?' · réussite '+P(x.winrate):'')+(x.twin?' · <b>jumeau</b>':'')+'</span>').join('<br>');
+const D2=ts=>ts?new Date(ts*1000).toLocaleString('fr-CH',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'–';
+const V=x=>x==null?'<span class=mut>–</span>':'<span class='+(x>0?'ok':x<0?'ko':'mid')+'>'+(x>0?'+':'')+f(x*100,1)+' %</span>';
+const ok=(v,t)=>'<span class='+(v>=0?'ok':'ko')+'>'+t+'</span>';
+async function L(){const D=await (await fetch('data.json?'+Date.now())).json();
+up.textContent='Mis à jour : '+D.updated+' (UTC)';const t=D.total;
+k.innerHTML=[['Picks ouverts',D.open.length],['Picks réglés',t.n],['Gagnés',t.wins+(t.n?' ('+f(t.wins/t.n*100)+' %)':'')],['ROI',f(t.roi,1)+' %'],['CLV moyen',t.clv_n?V(t.clv_avg):'–'],['Battent la clôture',t.clv_n?P(t.clv_beat)+' <span class=mut style="font-size:12px">('+t.clv_n+')</span>':'–'],['Profit ('+D.stake+' $/pick)',f(t.profit,1)+' $']].map(x=>'<div class=k>'+x[0]+'<b>'+x[1]+'</b></div>').join('');
+T(o,['Confiance','Match','Choix','Coup d’envoi','Cote prise','Cote actuelle','Proba marché','Wallets (score · mise vs habitude)','Total misé'],
+  D.open.sort((a,b)=>b.confidence-a.confidence).map(r=>[C(r),E(r.title),'<b>'+E(r.outcome)+'</b>',D2(r.game_start),f(1/r.entry,2),
+  r.close?f(1/r.close,2)+(r.clv!=null?'<br><span class=mut>clôture</span> '+V(r.clv):''):'–',P(r.entry),W(r.details),'$'+f(r.stake)]));
+T(b,['Tranche de confiance','Picks réglés','Gagnés','Cote moyenne','ROI','CLV moyen','Battent la clôture'],D.buckets.map(x=>[E(x.name),x.n,x.n?x.wins+' ('+f(x.wins/x.n*100)+' %)':'–',x.n?f(x.avg_odds,2):'–',x.n?ok(x.roi,f(x.roi,1)+' %'):'–',x.clv_n?V(x.clv_avg):'–',x.clv_n?P(x.clv_beat)+' ('+x.clv_n+')':'–']));
+T(document.getElementById('d'),['Confiance','Match','Choix','Cote prise','CLV','Résultat','Profit'],D.done.map(r=>[C(r),E(r.title),E(r.outcome),f(1/r.entry,2),V(r.clv),r.final>=.99?'<span class=ok>Gagné</span>':'<span class=ko>Perdu</span>',ok(r.profit,f(r.profit,2)+' $')]));
+wm.textContent='Notes calculées sur les paris sport uniquement (vrais matchs). Seuls les wallets avec un score ≥ '+D.min_score+' et non teneurs de marché sont suivis. Réussite attendue = ce que les cotes payées laissaient prévoir ; edge = réussite réelle − attendue ; 2 côtés = part des matchs où il a misé sur les deux issues.';
+T(w,['Score','Wallet','Paris sport (90 j)','Réussite','Attendue','Edge','ROI','Mise habituelle','Rang mois','Profit mois','Profit à vie'],
+  D.wallets.map(r=>[S(r.score),'<a href="https://polymarket.com/profile/'+E(r.addr)+'" target=_blank rel=noopener>'+E(r.name&&r.name.length<30?r.name:r.addr.slice(0,10)+'…')+'</a>'+(r.mm?' <span class=ko>(teneur de marché, exclu)</span>':r.score<D.min_score?' <span class=mut>(non suivi)</span>':'')+(r.twins?' <span class=mid>(jumeau ×'+(r.twins+1)+')</span>':'')+'<br><span class=mut>2 côtés : '+P(r.both)+'</span>',
+  r.n,P(r.winrate),P(r.expected),r.edge==null?'–':ok(r.edge,(r.edge>=0?'+':'')+f(r.edge*100,1)+' pts'),r.roi==null?'–':ok(r.roi,P(r.roi,1)),r.median_stake==null?'–':'$'+f(r.median_stake),r.rank_m,'$'+f(r.pnl_month),'$'+f(r.pnl_all)]));}
+L();setInterval(L,60000);
+</script></html>
