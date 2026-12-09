@@ -22,7 +22,7 @@ Nouveautés v3 :
     et wallets "jumeaux" (même personne ou copy-trading) comptés comme UN seul avis.
   - on ignore les matchs déjà commencés (cotes live).
 """
-import json, math, os, re, sqlite3, statistics, time, threading, urllib.parse, urllib.request, urllib.error
+import json, math, os, re, sqlite3, sys, statistics, time, threading, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -59,39 +59,69 @@ CFG = dict(
     PAPER_STAKE=10.0,
     PORT=int(os.getenv("PORT", "8000")),
     WEBHOOK=os.getenv("DISCORD_WEBHOOK", ""),   # optionnel : alertes Discord
-    DB="pickscan.db", WEB="web",
+    DB=os.getenv("PICKSCAN_DB", "pickscan.db"), WEB=os.getenv("PICKSCAN_WEB", "web"),
 )
 
-# ---------------------------------------------------------------- réseau
-LAST_ERR = ""
+try:
+    from zoneinfo import ZoneInfo
+    LOCAL_TZ = ZoneInfo(os.getenv("PICKSCAN_TZ", "Europe/Zurich"))
+except Exception:
+    LOCAL_TZ = None   # heure locale de la machine
 
-def http_json(url, retries=4):
+# ---------------------------------------------------------------- réseau
+import builtins
+print = partial(builtins.print, flush=True)   # messages affichés tout de suite (logs GitHub en direct)
+LAST_ERR = ""
+DEADLINE = None                                    # heure limite du passage (GitHub) ; None = pas de limite
+NET = dict(ok=0, limited=0, errors=0, waited=0.0)  # statistiques réseau affichées en fin de passage
+
+def http_json(url, retries=3):
+    """Réessaie seulement si ça vaut le coup (limite de débit, serveur surchargé, coupure réseau).
+    Une requête refusée (4xx) n'est pas réessayée : avant, ça faisait perdre 30 s à chaque fois."""
     global LAST_ERR
+    def nap(sec):
+        if DEADLINE: sec = min(sec, max(DEADLINE - time.time(), 0))
+        NET["waited"] += sec; time.sleep(sec)
     for i in range(retries):
+        if DEADLINE and time.time() > DEADLINE: return None
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "pickscan/2.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.loads(r.read().decode())
+            with urllib.request.urlopen(req, timeout=20) as r:
+                out = json.loads(r.read().decode()); NET["ok"] += 1; return out
         except urllib.error.HTTPError as e:
+            LAST_ERR = f"HTTP {e.code} sur {url[:150]}"
             if e.code in (429, 503):
+                NET["limited"] += 1
+                if NET["limited"] in (1, 10, 50, 200): print(f"  !! Polymarket limite les requêtes ({e.code}) - {NET['limited']} fois jusqu'ici")
                 try: w = int(e.headers.get("Retry-After", "5"))
                 except Exception: w = 5
-                time.sleep(min(max(w, 1), 60)); continue
-            LAST_ERR = f"HTTP {e.code} sur {url}"
-            if e.code in (400, 404): return None
-            time.sleep(3 * (i + 1))
+                nap(min(max(w, 1), 30)); continue
+            NET["errors"] += 1
+            if 400 <= e.code < 500: return None
+            nap(2 * (i + 1))
         except Exception as e:
-            LAST_ERR = f"{type(e).__name__}: {e} sur {url}"
-            time.sleep(3 * (i + 1))
+            NET["errors"] += 1
+            LAST_ERR = f"{type(e).__name__}: {e} sur {url[:150]}"
+            nap(2 * (i + 1))
     return None
 
 def get(path, **params):
     q = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
     return http_json(f"{CFG['API']}{path}?{q}")
 
+GAMMA_FAILS = 0
+
 def gamma(path, **params):
+    """API des marchés. Si elle échoue 5 fois de suite, on s'en passe pour ce passage (repli sur les dates des slugs)."""
+    global GAMMA_FAILS
+    if GAMMA_FAILS >= 5: return None
     q = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}, doseq=True)
-    return http_json(f"{CFG['GAMMA']}{path}?{q}")
+    r = http_json(f"{CFG['GAMMA']}{path}?{q}", retries=2)
+    if r is None:
+        GAMMA_FAILS += 1
+        if GAMMA_FAILS == 5: print("  !! API des marchés indisponible (", LAST_ERR, ") -> repli sur les dates des slugs")
+    else: GAMMA_FAILS = 0
+    return r
 
 def parse_dt(x):
     if not x: return None
@@ -146,7 +176,7 @@ def event_key(t):
 # ---------------------------------------------------------------- infos marchés (sport ? heure du match ?)
 DATE_SLUG = re.compile(r"\d{4}-\d{2}-\d{2}")
 
-def market_info(con, conds):
+def market_info(con, conds, closed_first=False):
     """{condition_id: (sport, game_start)}  sport = 1 vrai match, 0 autre marché, -1 inconnu.
     Un marché est un 'vrai match' s'il a une heure de coup d'envoi (gameStartTime). Résultats mis en cache."""
     conds = [c for c in set(conds) if c]
@@ -158,9 +188,15 @@ def market_info(con, conds):
             if r["sport"] == -1 and time.time() - r["fetched"] > 6 * 3600: continue   # inconnu : on réessaie plus tard
             out[r["cond"]] = (r["sport"], r["game_start"])
     todo = [c for c in conds if c not in out]
-    for i in range(0, len(todo), 40):
-        chunk, found = todo[i:i + 40], {}
-        for extra in (dict(), dict(closed="true")):
+    if len(todo) > 200: print(f"  {len(todo)} marchés à identifier ({len(out)} déjà en cache)")
+    passes = (dict(closed="true"), dict()) if closed_first else (dict(), dict(closed="true"))
+    for i in range(0, len(todo), 50):
+        if i and i % 2000 == 0: print(f"    {i}/{len(todo)} marchés identifiés")
+        chunk, found = todo[i:i + 50], {}
+        if GAMMA_FAILS >= 5:                       # API marchés HS : on note 'inconnu' sans appeler
+            for c in chunk: out[c] = (-1, None)
+            continue
+        for extra in passes:
             missing = [c for c in chunk if c not in found]
             if not missing: break
             r = gamma("/markets", condition_ids=missing, limit=100, **extra)
@@ -173,7 +209,6 @@ def market_info(con, conds):
             else: v = (-1, None)
             out[c] = v; rows.append((c, v[0], v[1], time.time()))
         con.executemany("INSERT OR REPLACE INTO markets VALUES(?,?,?,?)", rows); con.commit()
-        time.sleep(0.1)
     return out
 
 def is_sport(info, slug=""):
@@ -193,7 +228,6 @@ def fetch_history(w):
         if not r and LAST_ERR.startswith("HTTP 400"):
             r = paged("/positions", max_pages=CFG["HISTORY_PAGES"], **base)
         rows += r
-        time.sleep(0.15)
     return rows
 
 def position_pnl(p):
@@ -359,10 +393,30 @@ def db():
     con.execute("""CREATE TABLE IF NOT EXISTS wallets(addr TEXT PRIMARY KEY, name TEXT, pnl_all REAL, pnl_month REAL,
         rank_m INT, n INT, winrate REAL, expected REAL, edge REAL, roi REAL, median_stake REAL, score REAL, updated REAL)""")
     con.execute("CREATE TABLE IF NOT EXISTS markets(cond TEXT PRIMARY KEY, sport INT, game_start REAL, fetched REAL)")
+    con.execute("CREATE TABLE IF NOT EXISTS board(addr TEXT PRIMARY KEY, name TEXT, pnl_all REAL, pnl_month REAL, rank INT, fetched REAL)")
+    con.execute("CREATE TABLE IF NOT EXISTS wstat(addr TEXT PRIMARY KEY, stats TEXT, tokens TEXT, analyzed REAL)")
+    con.execute("CREATE TABLE IF NOT EXISTS conv(addr TEXT PRIMARY KEY, data TEXT, ts REAL)")
     ensure_cols(con, "picks", dict(game_start="REAL", close="REAL", close_ts="REAL"))
     ensure_cols(con, "wallets", dict(both="REAL DEFAULT 0", mm="INT DEFAULT 0", cluster="TEXT", twins="INT DEFAULT 0"))
     con.commit()
+    restore_history(con)
     return con
+
+PICK_COLS = ["id", "created", "title", "outcome", "token", "cond", "entry", "n_wallets", "stake", "confidence", "details",
+             "status", "final", "profit", "settled", "game_start", "close", "close_ts"]
+
+def restore_history(con):
+    """Filet de sécurité : si la base est vide mais qu'un historique history.json existe (ex. sur GitHub),
+    on recharge tous les picks depuis ce fichier."""
+    path = os.path.join(CFG["WEB"], "history.json")
+    if con.execute("SELECT COUNT(*) FROM picks").fetchone()[0] or not os.path.exists(path): return
+    try:
+        rows = json.load(open(path, encoding="utf-8"))
+        con.executemany(f"INSERT OR IGNORE INTO picks({','.join(PICK_COLS)}) VALUES({','.join('?' * len(PICK_COLS))})",
+                        [[json.dumps(r[c]) if c == "details" and not isinstance(r.get(c), str) else r.get(c) for c in PICK_COLS]
+                         for r in rows])
+        con.commit(); print(f"{len(rows)} picks rechargés depuis history.json")
+    except Exception as e: print("history.json illisible :", e)
 
 def notify(text):
     print(text)
@@ -374,55 +428,93 @@ def notify(text):
         except Exception as e: print("webhook:", e)
 
 # ---------------------------------------------------------------- étapes
-def refresh_wallets(con):
-    lim = CFG["TOP_WALLETS"]
-    m = (get("/leaderboard", time_period="month", category=CFG["CATEGORY"], sort_by="PNL", limit=lim) or {}).get("data")
-    a = (get("/leaderboard", time_period="all", category=CFG["CATEGORY"], sort_by="PNL", limit=min(lim * 4, 1000)) or {}).get("data")
-    if not m or not a:
-        print("!! Classement indisponible. Dernière erreur :", LAST_ERR)
-        print("   (vérifie ta connexion / DNS / VPN / pare-feu, puis relance)"); return False
-    allp = {r["user_id"].lower(): r for r in a}
-    keep = [r for r in m if r["user_id"].lower() in allp and fnum(r["pnl"]) > 0 and fnum(allp[r["user_id"].lower()]["pnl"]) > 0]
-    print(f"{len(keep)} wallets rentables (mois ET à vie). Analyse de leur historique sport ({CFG['HISTORY_DAYS']} j)...")
-    hist = {}
-    for i, r in enumerate(keep, 1):
-        hist[r["user_id"].lower()] = fetch_history(r["user_id"].lower())
-        if i % 25 == 0: print(f"  {i}/{len(keep)} historiques récupérés")
-    all_conds = [p.get("condition_id") for rows in hist.values() for p in rows]
-    print(f"  Identification des vrais matchs ({len(set(all_conds))} marchés, mis en cache)...")
-    minfo = market_info(con, all_conds)
-    stats, now = {}, time.time()
-    for i, r in enumerate(keep, 1):
-        w = r["user_id"].lower()
-        st = wallet_stats(hist[w], minfo)
-        st.update(name=r.get("user_name") or "", pnl_all=fnum(allp[w]["pnl"]), pnl_month=fnum(r["pnl"]),
-                  rank=int(fnum(r.get("rank")) or i), mm=is_market_maker(st))
+def refresh_wallets(con, deadline=None):
+    """Sélection + notation des wallets, INCRÉMENTALE : chaque wallet analysé est sauvegardé tout de suite.
+    Si le temps manque (GitHub), le passage suivant reprend là où on s'est arrêté."""
+    lim, now = CFG["TOP_WALLETS"], time.time()
+    board_ts = con.execute("SELECT MAX(fetched) FROM board").fetchone()[0] or 0
+    if now - board_ts > CFG["WALLET_REFRESH"]:
+        t0 = time.time()
+        m = (get("/leaderboard", time_period="month", category=CFG["CATEGORY"], sort_by="PNL", limit=lim) or {}).get("data")
+        a = (get("/leaderboard", time_period="all", category=CFG["CATEGORY"], sort_by="PNL", limit=min(lim * 4, 1000)) or {}).get("data")
+        if not m or not a:
+            print("!! Classement indisponible. Dernière erreur :", LAST_ERR)
+            print("   (vérifie ta connexion / DNS / VPN / pare-feu, puis relance)")
+        else:
+            allp = {r["user_id"].lower(): r for r in a}
+            keep = [r for r in m if r["user_id"].lower() in allp and fnum(r["pnl"]) > 0 and fnum(allp[r["user_id"].lower()]["pnl"]) > 0]
+            con.execute("DELETE FROM board")
+            con.executemany("INSERT INTO board VALUES(?,?,?,?,?,?)",
+                            [(r["user_id"].lower(), r.get("user_name") or "", fnum(allp[r["user_id"].lower()]["pnl"]), fnum(r["pnl"]),
+                              int(fnum(r.get("rank")) or i), now) for i, r in enumerate(keep, 1)]); con.commit()
+            board_ts = now
+            print(f"Classement récupéré en {time.time() - t0:.1f} s : {len(keep)} wallets rentables (mois ET à vie).")
+    board = [dict(r) for r in con.execute("SELECT * FROM board ORDER BY rank")]
+    done = {r["addr"]: r["analyzed"] for r in con.execute("SELECT addr, analyzed FROM wstat")}
+    todo = [b["addr"] for b in board if (done.get(b["addr"]) or 0) < board_ts - 60]
+    if todo:
+        print(f"Analyse de l'historique sport ({CFG['HISTORY_DAYS']} j) : {len(board) - len(todo)}/{len(board)} wallets déjà à jour, "
+              f"{len(todo)} à faire" + (" (on continue au prochain passage si le temps manque)" if deadline else ""))
+    n_done = 0
+    for w in todo:
+        if deadline and time.time() > deadline: break
+        rows = fetch_history(w)
+        if deadline and time.time() > deadline: break          # historique peut-être incomplet : on refera ce wallet
+        minfo = market_info(con, [p.get("condition_id") for p in rows], closed_first=True)
+        st = wallet_stats(rows, minfo)
+        tokens = sorted(st.pop("tokens"))
+        con.execute("INSERT OR REPLACE INTO wstat VALUES(?,?,?,?)", (w, json.dumps(st), json.dumps(tokens), time.time()))
+        con.commit(); n_done += 1
+        if n_done % 10 == 0: print(f"  {len(board) - len(todo) + n_done}/{len(board)} wallets analysés")
+    # reconstruction de la table des wallets à partir de tout ce qui est déjà analysé
+    cache = {r["addr"]: r for r in con.execute("SELECT * FROM wstat")}
+    stats = {}
+    for b in board:
+        c = cache.get(b["addr"])
+        if not c: continue
+        st = json.loads(c["stats"]); st["tokens"] = set(json.loads(c["tokens"]))
+        st.update(name=b["name"], pnl_all=b["pnl_all"], pnl_month=b["pnl_month"], rank=b["rank"], mm=is_market_maker(st),
+                  analyzed=c["analyzed"])
         st["score"] = wallet_score(st, st["pnl_all"], st["rank"], lim)
-        stats[w] = st
+        stats[b["addr"]] = st
     clusters = twin_clusters({w: st["tokens"] for w, st in stats.items() if not st["mm"]})
     sizes = {}
     for c in clusters.values(): sizes[c] = sizes.get(c, 0) + 1
     rows = [(w, st["name"], st["pnl_all"], st["pnl_month"], st["rank"], st["n"], st["winrate"], st["expected"], st["edge"],
-             st["roi"], st["median_stake"], st["score"], now, st["both"], int(st["mm"]), clusters.get(w, w),
+             st["roi"], st["median_stake"], st["score"], st["analyzed"], st["both"], int(st["mm"]), clusters.get(w, w),
              sizes.get(clusters.get(w, w), 1) - 1) for w, st in stats.items()]
     con.execute("DELETE FROM wallets")
     con.executemany("""INSERT INTO wallets(addr,name,pnl_all,pnl_month,rank_m,n,winrate,expected,edge,roi,median_stake,score,
                        updated,both,mm,cluster,twins) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", rows); con.commit()
-    n_mm = sum(1 for x in rows if x[14]); n_tw = sum(1 for x in rows if x[16])
-    followed = sum(1 for x in rows if x[11] >= CFG["MIN_WALLET_SCORE"] and not x[14])
-    print(f"{followed} wallets suivis (score >= {CFG['MIN_WALLET_SCORE']}) sur {len(rows)} notés. "
-          f"{n_mm} teneur(s) de marché exclu(s), {n_tw} wallet(s) dans un groupe de jumeaux.")
-    return True
+    if todo or n_done:
+        n_mm = sum(1 for x in rows if x[14]); n_tw = sum(1 for x in rows if x[16])
+        followed = sum(1 for x in rows if x[11] >= CFG["MIN_WALLET_SCORE"] and not x[14])
+        print(f"{followed} wallets suivis (score >= {CFG['MIN_WALLET_SCORE']}) sur {len(rows)}/{len(board)} notés. "
+              f"{n_mm} teneur(s) de marché exclu(s), {n_tw} wallet(s) dans un groupe de jumeaux.")
+    return len(todo) == n_done
 
 def scan(con):
     since = int(time.time() - CFG["LOOKBACK_H"] * 3600)
     wstats = {r["addr"]: dict(r) for r in con.execute("SELECT * FROM wallets WHERE score >= ? AND mm = 0", (CFG["MIN_WALLET_SCORE"],))}
     print(f"Scan de {len(wstats)} wallets (paris des {CFG['LOOKBACK_H']} dernières heures)...")
-    convs = {}
-    for w in wstats:
-        rows = [norm(x) for x in paged("/trades", user=w, start=since, limit=1000, taker_only="false")]
+    # les wallets scannés il y a le plus longtemps passent en premier ; leurs mises sont gardées en mémoire 2 h,
+    # donc même un scan partiel (GitHub freiné) combine les avis de tous les wallets.
+    last = {r["addr"]: r["ts"] for r in con.execute("SELECT addr, ts FROM conv")}
+    n_scanned = 0
+    for w in sorted(wstats, key=lambda x: last.get(x, 0)):
+        if DEADLINE and time.time() > DEADLINE:
+            print(f"  (temps écoulé : {n_scanned}/{len(wstats)} wallets scannés, les autres au prochain passage)"); break
+        raw = paged("/trades", user=w, start=since, limit=1000, taker_only="false")
+        if DEADLINE and time.time() > DEADLINE: break
+        rows = [norm(x) for x in raw]
         c = wallet_convictions([r for r in rows if r["ts"] >= since])
-        if c: convs[w] = c
+        con.execute("INSERT OR REPLACE INTO conv VALUES(?,?,?)", (w, json.dumps(c), time.time())); n_scanned += 1
+    con.commit()
+    convs = {}
+    for r in con.execute("SELECT addr, data FROM conv WHERE ts > ?", (time.time() - 2 * 3600,)):
+        if r["addr"] in wstats:
+            c = [x for x in json.loads(r["data"]) if x["t"]["ts"] >= since]
+            if c: convs[r["addr"]] = c
     cands = build_candidates(convs, clusters={w: s["cluster"] or w for w, s in wstats.items()})
     print(f"  {len(convs)} wallets avec une mise de conviction, {len(cands)} pick(s) candidat(s) avant filtres.")
     minfo = market_info(con, [c["cond"] for c in cands])
@@ -445,7 +537,7 @@ def scan(con):
                     (c["id"], time.time(), c["title"], c["outcome"], c["token"], c["cond"], entry, c["n_wallets"],
                      c["stake"], conf, json.dumps(details), game_start, entry, time.time()))
         con.commit(); new += 1
-        kick = datetime.fromtimestamp(game_start).strftime(" | match %d/%m %H:%M") if game_start else ""
+        kick = datetime.fromtimestamp(game_start, LOCAL_TZ).strftime(" | match %d/%m %H:%M") if game_start else ""
         msg = (f"PICK [{confidence_label(conf)} {conf:.0f}%]  {c['title']} -> {c['outcome']} | cote ~{1/entry:.2f} "
                f"| {c['n_wallets']} avis indépendant(s) | ${c['stake']:,.0f} misés{kick}")
         if conf >= CFG["ALERT_CONFIDENCE"]: notify(msg)
@@ -478,8 +570,9 @@ def token_final_price(p):
                 return None
     return None
 
-def settle(con):
+def settle(con, deadline=None):
     for p in con.execute("SELECT * FROM picks WHERE status='open' AND created < ?", (time.time() - 1800,)).fetchall():
+        if deadline and time.time() > deadline: break
         fin = token_final_price(p)
         if fin is None: continue
         profit = CFG["PAPER_STAKE"] * (fin / p["entry"] - 1)
@@ -513,6 +606,8 @@ def export(con):
                 min_score=CFG["MIN_WALLET_SCORE"], total=dict(**summary(done), **clv_sum(started)), buckets=buckets,
                 open=[r for r in rows if r["status"] == "open"], done=done[:200],
                 wallets=[dict(r) for r in con.execute("SELECT * FROM wallets ORDER BY score DESC LIMIT 150")])
+    with open(os.path.join(CFG["WEB"], "history.json"), "w", encoding="utf-8") as f:
+        json.dump([{c: r.get(c) for c in PICK_COLS} for r in rows], f, indent=0)
     tmp = os.path.join(CFG["WEB"], "data.json.tmp")
     with open(tmp, "w", encoding="utf-8") as f: json.dump(data, f)
     os.replace(tmp, os.path.join(CFG["WEB"], "data.json"))
@@ -581,16 +676,30 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def serve():
     ThreadingHTTPServer(("127.0.0.1", CFG["PORT"]), partial(QuietHandler, directory=CFG["WEB"])).serve_forever()
 
+def run_once():
+    """Un seul passage à durée limitée puis on quitte (GitHub Actions). Le travail est sauvegardé au fur et à mesure."""
+    global DEADLINE
+    t0 = time.time(); budget = float(os.getenv("PICKSCAN_BUDGET", "720"))
+    print(f"Démarrage (budget {budget/60:.0f} min).")
+    con = db()
+    DEADLINE = t0 + budget
+    refresh_wallets(con, deadline=t0 + budget * 0.6)     # 60 % du temps pour l'analyse, le reste pour le scan
+    n = scan(con); track_closing(con)
+    DEADLINE = None                                       # on finit toujours : résultats + dashboard
+    settle_deadline = time.time() + 120
+    settle(con, settle_deadline); export(con)
+    print(f"Réseau : {NET['ok']} requêtes OK, {NET['limited']} limitées par Polymarket, {NET['errors']} erreurs, "
+          f"{NET['waited']:.0f} s d'attente." + (f" Dernière erreur : {LAST_ERR}" if LAST_ERR else ""))
+    print(time.strftime("%H:%M:%S"), f"passage terminé en {(time.time() - t0)/60:.1f} min, {n} nouveau(x) pick(s)")
+
 def main():
+    if "--once" in sys.argv: return run_once()
     con = db(); export(con)
     threading.Thread(target=serve, daemon=True).start()
     print(f"Dashboard : http://127.0.0.1:{CFG['PORT']}   (Ctrl+C pour arrêter)")
-    last_w = con.execute("SELECT MAX(updated) FROM wallets").fetchone()[0] or 0   # évite de tout re-noter à chaque relance
     while True:
         try:
-            if time.time() - last_w > CFG["WALLET_REFRESH"]:
-                if refresh_wallets(con): last_w = time.time()
-                export(con)
+            refresh_wallets(con); export(con)     # ne refait le travail que si le classement a plus de 6 h
             n = scan(con); track_closing(con); settle(con); export(con)
             print(time.strftime("%H:%M:%S"), f"scan ok, {n} nouveau(x) pick(s)")
         except KeyboardInterrupt: break
