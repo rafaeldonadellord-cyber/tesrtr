@@ -1,5 +1,51 @@
 [
 {
+"id": "ucl-liv-por-2026-12-09|57259613093686047901278606487669208446230542739240553961952219198406966385660",
+"created": 1796820911.3296323,
+"title": "Will Liverpool FC win on 2026-12-09?",
+"outcome": "No",
+"token": "57259613093686047901278606487669208446230542739240553961952219198406966385660",
+"cond": "0x95b3e4f51032b859da1042481ec9415deb3e5443b0bb55ba7e211c0baa70b7dd",
+"entry": 0.37,
+"n_wallets": 2,
+"stake": 2113.7987880149567,
+"confidence": 47.3,
+"details": [
+{
+"w": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+"name": "VeryLucky888",
+"score": 68.3,
+"stake": 1019,
+"ratio": 19.04,
+"share": 0.76,
+"winrate": 0.5662999420961204,
+"n": 1727,
+"twin": false
+},
+{
+"w": "0x051adea0d16c85df8a8a9c7e400e0655905d1db9",
+"name": "LightParadox",
+"score": 50.8,
+"stake": 1094,
+"ratio": 36.94,
+"share": 0.99,
+"winrate": 0.46148671375714767,
+"n": 2973,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1796846400.0,
+"close": 0.37,
+"close_ts": 1796820911.3314173,
+"features": "{\"conf\": 0.473, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6829999999999999, \"avg_score\": 0.5954999999999999, \"size\": 5.207111961207714, \"rival\": 0, \"early\": 2.0894149184623614, \"price\": 0.37}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "ucl-stu-lil-2026-12-09|70149105888833268126585585160934773786782404749542816553704212843611948566908",
 "created": 1796816803.2690165,
 "title": "Will VfB Stuttgart win on 2026-12-09?",
@@ -28,8 +74,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1796846400.0,
-"close": 0.5299999883,
-"close_ts": 1796816803.270801,
+"close": 0.53,
+"close_ts": 1796820911.3314173,
 "features": "{\"conf\": 0.172, \"n_indep\": 0.0, \"best_score\": 0.812, \"avg_score\": 0.812, \"size\": -0.5353317329965558, \"rival\": 0.13292510785527978, \"early\": 2.2215175612599074, \"price\": 0.5299999883}",
 "p_model": null,
 "ev": null
@@ -63,8 +109,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1796838300.0,
-"close": 0.5899999841,
-"close_ts": 1796816803.270801,
+"close": 0.5899999145,
+"close_ts": 1796820911.3314173,
 "features": "{\"conf\": 0.243, \"n_indep\": 0.0, \"best_score\": 0.812, \"avg_score\": 0.812, \"size\": -0.3040061868900999, \"rival\": 0.08419036864402248, \"early\": 1.9418109624328446, \"price\": 0.5899999841}",
 "p_model": null,
 "ev": null
@@ -109,8 +155,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1796860800.0,
-"close": 0.66,
-"close_ts": 1796816803.270801,
+"close": 0.6699999196,
+"close_ts": 1796820911.3314173,
 "features": "{\"conf\": 0.5670000000000001, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6829999999999999, \"avg_score\": 0.5355, \"size\": 4.652486494918165, \"rival\": 0, \"early\": 2.5818369281390194, \"price\": 0.66}",
 "p_model": null,
 "ev": null
@@ -155,8 +201,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1796846400.0,
-"close": 0.48,
-"close_ts": 1796816803.270801,
+"close": 0.4700000059,
+"close_ts": 1796820911.3314173,
 "features": "{\"conf\": 0.578, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6829999999999999, \"avg_score\": 0.5355, \"size\": 5.291308859828971, \"rival\": 0, \"early\": 2.221531109862367, \"price\": 0.48}",
 "p_model": null,
 "ev": null
@@ -190,8 +236,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1796846400.0,
-"close": 0.5799998215,
-"close_ts": 1796816803.270801,
+"close": 0.5700000089,
+"close_ts": 1796820911.3314173,
 "features": null,
 "p_model": null,
 "ev": null
