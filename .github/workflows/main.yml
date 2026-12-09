@@ -15,7 +15,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -29,6 +29,7 @@ jobs:
       - name: Scanner
         env:
           PICKSCAN_WEB: docs
+          PICKSCAN_BUDGET: "720"   # 12 min max par passage
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 scan.py --once
 
