@@ -1,5 +1,97 @@
 [
 {
+"id": "sea-nap-mil-2026-12-13|1110944533158971809285698865160134049131827186629164398047187933279731843073",
+"created": 1797157191.7657022,
+"title": "Will SSC Napoli win on 2026-12-13?",
+"outcome": "No",
+"token": "1110944533158971809285698865160134049131827186629164398047187933279731843073",
+"cond": "0x0274c5b6f4647b87f3b4ca47f1abb570f4000300000000000000000000000000",
+"entry": 0.5500000186,
+"n_wallets": 2,
+"stake": 7480.618897957393,
+"confidence": 56.0,
+"details": [
+{
+"w": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+"name": "Venusian",
+"score": 60.2,
+"stake": 1658,
+"ratio": 52.4,
+"share": 1.0,
+"winrate": 0.46955936764211237,
+"n": 2973,
+"twin": false
+},
+{
+"w": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+"name": "VeryLucky888",
+"score": 54.7,
+"stake": 5823,
+"ratio": 103.63,
+"share": 1.0,
+"winrate": 0.5645821157218002,
+"n": 1711,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797191100.0,
+"close": 0.5500000186,
+"close_ts": 1797157191.9575982,
+"features": "{\"conf\": 0.56, \"n_indep\": 0.6931471805599453, \"best_score\": 0.602, \"avg_score\": 0.5745, \"size\": 6.695297901157335, \"rival\": 0.18047906442298112, \"early\": 2.3436266446832583, \"price\": 0.5500000186}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "uae1-ald-and-2026-12-13|626685782695210024466208721660565941648520572928378874100673881781059977216",
+"created": 1797157191.5535598,
+"title": "Al Dhafra SSC vs. Al-Nasr Dubai CSC: O/U 3.5",
+"outcome": "Over",
+"token": "626685782695210024466208721660565941648520572928378874100673881781059977216",
+"cond": "0x0162b10b98e309f2bb76eff9565b759693000000000000000000000000000000",
+"entry": 0.4,
+"n_wallets": 2,
+"stake": 10819.076000000001,
+"confidence": 65.3,
+"details": [
+{
+"w": "0x52d93dcf81444f793dda7fedc370f7a35101fb1a",
+"name": "LuckyLoo",
+"score": 79.1,
+"stake": 1308,
+"ratio": 44.15,
+"share": 1.0,
+"winrate": 0.5130336229693994,
+"n": 2647,
+"twin": false
+},
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 44.2,
+"stake": 9511,
+"ratio": 2.77,
+"share": 0.68,
+"winrate": 0.41157670454545453,
+"n": 2816,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797175800.0,
+"close": 0.4,
+"close_ts": 1797157191.9575982,
+"features": "{\"conf\": 0.653, \"n_indep\": 0.6931471805599453, \"best_score\": 0.7909999999999999, \"avg_score\": 0.6164999999999999, \"size\": 5.464341532761104, \"rival\": 0, \"early\": 1.8195388413358806, \"price\": 0.4}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "cs2-navi-furia-2026-12-13|488092718125636780688129190267734127870793235582006449163993344593157423105",
 "created": 1797118886.4898684,
 "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
@@ -58,10 +150,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797157192.9249632,
 "game_start": 1797127200.0,
 "close": 0.5599999875,
 "close_ts": 1797118886.4920619,
@@ -104,10 +196,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 12.727272799586778,
+"settled": 1797157192.7556806,
 "game_start": 1797123600.0,
 "close": 0.4399999986,
 "close_ts": 1797118886.4920619,
@@ -172,10 +264,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 8.867930434320112,
+"settled": 1797157192.5889335,
 "game_start": 1797120000.0,
 "close": 0.5299998341,
 "close_ts": 1797118886.4920619,
@@ -707,8 +799,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797195900.0,
-"close": 0.4500000005,
-"close_ts": 1797118886.4920619,
+"close": 0.45,
+"close_ts": 1797157191.9575982,
 "features": "{\"conf\": 0.536, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6579999999999999, \"avg_score\": 0.5345, \"size\": 5.626147063603719, \"rival\": 0, \"early\": 4.290459441148391, \"price\": 0.42}",
 "p_model": null,
 "ev": null
