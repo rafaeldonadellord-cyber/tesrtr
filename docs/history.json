@@ -23,10 +23,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 9.230768905325451,
+"settled": 1797340947.004675,
 "game_start": 1797292800.0,
 "close": 0.5200000088,
 "close_ts": 1797268421.7236817,
@@ -69,10 +69,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 10.0,
+"settled": 1797340946.8970547,
 "game_start": 1797294600.0,
 "close": 0.5,
 "close_ts": 1797268421.7236817,
@@ -115,10 +115,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797340946.7517836,
 "game_start": 1797278400.0,
 "close": 0.78,
 "close_ts": 1797268421.7236817,
@@ -161,10 +161,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 12.72727272727273,
+"settled": 1797340946.6464741,
 "game_start": 1797297300.0,
 "close": 0.44,
 "close_ts": 1797268421.7236817,
@@ -218,10 +218,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 17.777780000000178,
+"settled": 1797340946.5396917,
 "game_start": 1797269400.0,
 "close": 0.3599999712,
 "close_ts": 1797268421.7236817,
