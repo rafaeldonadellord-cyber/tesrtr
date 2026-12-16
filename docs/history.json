@@ -1,5 +1,86 @@
 [
 {
+"id": "nba-dal-bkn-2026-12-16|71690459846242456413107444284649223002144104277189854458537403724715828705768",
+"created": 1797464020.6889548,
+"title": "Spread: Mavericks (-4.5)",
+"outcome": "Mavericks",
+"token": "71690459846242456413107444284649223002144104277189854458537403724715828705768",
+"cond": "0x4c00a6120b4c605c3c61bad1783d0dd4cec11d2433aa9b3110c6bcf6d159b767",
+"entry": 0.52,
+"n_wallets": 1,
+"stake": 39923.750696264484,
+"confidence": 30.6,
+"details": [
+{
+"w": "0xa2cced8bfae7d645f7f437fb76becf2fcbb70cbc",
+"name": "justwins",
+"score": 70.1,
+"stake": 39924,
+"ratio": 2.45,
+"share": 1.0,
+"winrate": 0.5300859598853869,
+"n": 349,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797467400.0,
+"close": 0.52,
+"close_ts": 1797464020.8908634,
+"features": "{\"conf\": 0.306, \"n_indep\": 0.0, \"best_score\": 0.701, \"avg_score\": 0.701, \"size\": 1.292781749227846, \"rival\": 0, \"early\": 0.6620163623102467, \"price\": 0.52}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "nba-phx-det-2026-12-16|106660575446056982452950816168466586706684771573246459416475558988739722378865",
+"created": 1797464020.2645624,
+"title": "Suns vs. Pistons: O/U 213.5",
+"outcome": "Under",
+"token": "106660575446056982452950816168466586706684771573246459416475558988739722378865",
+"cond": "0x686a7e36d64cc8f02f5f13d76733d9419cab43d646d103c710561ca04432ecd6",
+"entry": 0.4899999998,
+"n_wallets": 2,
+"stake": 66080.50030363009,
+"confidence": 48.7,
+"details": [
+{
+"w": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+"name": "Venusian",
+"score": 69.9,
+"stake": 10558,
+"ratio": 310.07,
+"share": 0.97,
+"winrate": 0.4756756756756757,
+"n": 2960,
+"twin": false
+},
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 44.0,
+"stake": 55522,
+"ratio": 16.19,
+"share": 1.0,
+"winrate": 0.40641158221303,
+"n": 2901,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797465600.0,
+"close": 0.4899999998,
+"close_ts": 1797464020.8908634,
+"features": "{\"conf\": 0.48700000000000004, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6990000000000001, \"avg_score\": 0.5695, \"size\": 7, \"rival\": 0.060656599474594154, \"early\": 0.3638201356887235, \"price\": 0.4899999998}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-cle-orl-2026-12-16|80002726449910935845128470094131115130089085453989314303295686715224918125134",
 "created": 1797442874.4486053,
 "title": "Spread: Magic (-5.5)",
@@ -28,8 +109,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797465600.0,
-"close": 0.4599999939,
-"close_ts": 1797442874.6602583,
+"close": 0.4,
+"close_ts": 1797464020.8908634,
 "features": "{\"conf\": 0.222, \"n_indep\": 0.0, \"best_score\": 0.595, \"avg_score\": 0.595, \"size\": 0.25096157353321874, \"rival\": 0, \"early\": 1.989606158006272, \"price\": 0.4599999939}",
 "p_model": null,
 "ev": null
@@ -75,7 +156,7 @@
 "settled": null,
 "game_start": 1797465600.0,
 "close": 0.46,
-"close_ts": 1797442874.6602583,
+"close_ts": 1797464020.8908634,
 "features": "{\"conf\": 0.731, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6990000000000001, \"avg_score\": 0.687, \"size\": 5.81326814176608, \"rival\": 0, \"early\": 1.989617530256045, \"price\": 0.46}",
 "p_model": null,
 "ev": null
@@ -120,8 +201,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797467400.0,
-"close": 0.5700000502,
-"close_ts": 1797442874.6602583,
+"close": 0.57,
+"close_ts": 1797464020.8908634,
 "features": "{\"conf\": 0.46, \"n_indep\": 0.6931471805599453, \"best_score\": 0.6990000000000001, \"avg_score\": 0.5695, \"size\": 5.4063325778217095, \"rival\": 0, \"early\": 2.0557650513314383, \"price\": 0.5700000502}",
 "p_model": null,
 "ev": null
@@ -172,10 +253,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 13.809523395691619,
+"settled": 1797464021.9290385,
 "game_start": 1797451200.0,
 "close": 0.4200000073,
 "close_ts": 1797442874.6602583,
