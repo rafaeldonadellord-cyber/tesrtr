@@ -1,5 +1,97 @@
 [
 {
+"id": "cdr-cad-spo-2026-12-17|917814055620111633456802302670437227347739425388607245773533315327097569281",
+"created": 1797503230.3189874,
+"title": "Will C\u00e1diz CF win on 2026-12-17?",
+"outcome": "No",
+"token": "917814055620111633456802302670437227347739425388607245773533315327097569281",
+"cond": "0x020776df6726bd095f90bef8b6f62c49b5000300000000000000000000000000",
+"entry": 0.6300000646,
+"n_wallets": 2,
+"stake": 4405.800698110159,
+"confidence": 75.5,
+"details": [
+{
+"w": "0x52d93dcf81444f793dda7fedc370f7a35101fb1a",
+"name": "LuckyLoo",
+"score": 83.2,
+"stake": 1875,
+"ratio": 65.12,
+"share": 1.0,
+"winrate": 0.5050279329608939,
+"n": 2685,
+"twin": false
+},
+{
+"w": "0x051adea0d16c85df8a8a9c7e400e0655905d1db9",
+"name": "LightParadox",
+"score": 59.0,
+"stake": 2530,
+"ratio": 65.65,
+"share": 1.0,
+"winrate": 0.4561344537815126,
+"n": 2975,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797530400.0,
+"close": 0.6300000646,
+"close_ts": 1797503230.3211381,
+"features": "{\"conf\": 0.755, \"n_indep\": 0.6931471805599453, \"best_score\": 0.8320000000000001, \"avg_score\": 0.711, \"size\": 6.036723106005525, \"rival\": 0, \"early\": 2.145595976987811, \"price\": 0.6300000646}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "nlc-se-nec-2026-12-17|801573059291120357459261936500688520040245252834188490486957617028219797504",
+"created": 1797503230.1854994,
+"title": "SV Excelsior'31 vs. NEC: O/U 4.5",
+"outcome": "Over",
+"token": "801573059291120357459261936500688520040245252834188490486957617028219797504",
+"cond": "0x01c5ac9d37acbdad401983f4b358547227000000000000000000000000000000",
+"entry": 0.4900000613,
+"n_wallets": 2,
+"stake": 6831.080698235488,
+"confidence": 54.2,
+"details": [
+{
+"w": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+"name": "Venusian",
+"score": 68.5,
+"stake": 2679,
+"ratio": 67.83,
+"share": 0.9,
+"winrate": 0.4578272604588394,
+"n": 2964,
+"twin": false
+},
+{
+"w": "0x32bb3f0f842da76d3c3bba7d6d76376334733c1a",
+"name": "Limousin",
+"score": 56.8,
+"stake": 4152,
+"ratio": 114.09,
+"share": 1.0,
+"winrate": 0.453414059872183,
+"n": 2973,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797529500.0,
+"close": 0.4900000613,
+"close_ts": 1797503230.3211381,
+"features": "{\"conf\": 0.542, \"n_indep\": 0.6931471805599453, \"best_score\": 0.685, \"avg_score\": 0.6265, \"size\": 6.834028534577023, \"rival\": 0, \"early\": 2.1159145765213707, \"price\": 0.4900000613}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-dal-bkn-2026-12-16|71690459846242456413107444284649223002144104277189854458537403724715828705768",
 "created": 1797464020.6889548,
 "title": "Spread: Mavericks (-4.5)",
@@ -196,10 +288,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 7.543858104032147,
+"settled": 1797503230.491735,
 "game_start": 1797467400.0,
 "close": 0.57,
 "close_ts": 1797464020.8908634,
