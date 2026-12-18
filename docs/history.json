@@ -1,5 +1,40 @@
 [
 {
+"id": "nfl-sf-lac-2026-12-18|516760135186727161187928554785432561249156239487489905362628167303757299712",
+"created": 1797552003.1795282,
+"title": "49ers vs. Chargers: O/U 50.5",
+"outcome": "Over",
+"token": "516760135186727161187928554785432561249156239487489905362628167303757299712",
+"cond": "0x012479d2b7f93b3529dfd4677cbd8c4e2d000000000000000000000000000000",
+"entry": 0.5,
+"n_wallets": 1,
+"stake": 339432.45054356003,
+"confidence": 26.4,
+"details": [
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 44.0,
+"stake": 339432,
+"ratio": 96.21,
+"share": 0.66,
+"winrate": 0.40608963393773523,
+"n": 2923,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797556500.0,
+"close": 0.5,
+"close_ts": 1797552003.182092,
+"features": "{\"conf\": 0.264, \"n_indep\": 0.0, \"best_score\": 0.44, \"avg_score\": 0.44, \"size\": 6.588114949388078, \"rival\": 0.128002565514931, \"early\": 0.8105376048043823, \"price\": 0.5}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nhl-cal-tb-2026-12-17|520128180384854828536511942998100915379999424528246070572740015666313035776",
 "created": 1797526206.0168564,
 "title": "Flames vs. Lightning",
@@ -69,10 +104,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 5.873014245402031,
+"settled": 1797552003.5304656,
 "game_start": 1797530400.0,
 "close": 0.6499999994,
 "close_ts": 1797526206.0188892,
@@ -115,10 +150,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 10.408160712203568,
+"settled": 1797552003.4118555,
 "game_start": 1797529500.0,
 "close": 0.5,
 "close_ts": 1797526206.0188892,
