@@ -1,5 +1,86 @@
 [
 {
+"id": "cfb-iowa-tenn-2026-12-19|826820585528335426849947656219307439630432238536111845008161415096759746561",
+"created": 1797693303.8690476,
+"title": "Spread: Tennessee (-4.5)",
+"outcome": "Iowa",
+"token": "826820585528335426849947656219307439630432238536111845008161415096759746561",
+"cond": "0x01d3f6c003791c9de7dbb824141750f765000000000000000000000000000000",
+"entry": 0.5300001469,
+"n_wallets": 1,
+"stake": 24999.569999511838,
+"confidence": 30.6,
+"details": [
+{
+"w": "0x56acab44cfca2e88bb9b3406890aea7bfa0cd77e",
+"name": "dv-pm",
+"score": 43.7,
+"stake": 25000,
+"ratio": 889.06,
+"share": 1.0,
+"winrate": 0.46559786239144957,
+"n": 1497,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797699600.0,
+"close": 0.5300001469,
+"close_ts": 1797693303.870906,
+"features": "{\"conf\": 0.306, \"n_indep\": 0.0, \"best_score\": 0.43700000000000006, \"avg_score\": 0.43700000000000006, \"size\": 7, \"rival\": 0, \"early\": 1.011210022398112, \"price\": 0.5300001469}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "ere-sit-spa-2026-12-19|1058765237644456859051047631237442826213012902777970153658627144475975090689",
+"created": 1797693303.3710313,
+"title": "Will Sparta Rotterdam win on 2026-12-19?",
+"outcome": "No",
+"token": "1058765237644456859051047631237442826213012902777970153658627144475975090689",
+"cond": "0x02573d6950e88dbe4551558ab22c9f98a9000300000000000000000000000200",
+"entry": 0.630000001,
+"n_wallets": 2,
+"stake": 2526.50150201,
+"confidence": 64.8,
+"details": [
+{
+"w": "0x52d93dcf81444f793dda7fedc370f7a35101fb1a",
+"name": "LuckyLoo",
+"score": 87.0,
+"stake": 1050,
+"ratio": 33.51,
+"share": 1.0,
+"winrate": 0.5093991890895687,
+"n": 2713,
+"twin": false
+},
+{
+"w": "0x051adea0d16c85df8a8a9c7e400e0655905d1db9",
+"name": "LightParadox",
+"score": 60.5,
+"stake": 1476,
+"ratio": 36.79,
+"share": 0.86,
+"winrate": 0.46029609690444145,
+"n": 2972,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797702300.0,
+"close": 0.630000001,
+"close_ts": 1797693303.870906,
+"features": "{\"conf\": 0.648, \"n_indep\": 0.6931471805599453, \"best_score\": 0.87, \"avg_score\": 0.7375, \"size\": 5.20124177119825, \"rival\": 0, \"early\": 1.252495390534155, \"price\": 0.630000001}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "por-aro-cas-2026-12-19|1273197735931344750648229830135854254296678041560387742872006688966709346561",
 "created": 1797673224.8490825,
 "title": "Will FC Arouca vs. Casa Pia AC end in a draw?",
@@ -40,7 +121,7 @@
 "settled": null,
 "game_start": 1797712200.0,
 "close": 0.7100000032,
-"close_ts": 1797673224.8529742,
+"close_ts": 1797693303.870906,
 "features": "{\"conf\": 0.282, \"n_indep\": 0.6931471805599453, \"best_score\": 0.439, \"avg_score\": 0.3995, \"size\": 4.501439145158873, \"rival\": 0, \"early\": 2.4703369258256793, \"price\": 0.7100000032}",
 "p_model": null,
 "ev": null
@@ -126,10 +207,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 7.85714248405613,
+"settled": 1797693304.7310288,
 "game_start": 1797683400.0,
 "close": 0.5600000117,
 "close_ts": 1797673224.8529742,
@@ -199,8 +280,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797699600.0,
-"close": 0.6400000072,
-"close_ts": 1797673224.8529742,
+"close": 0.6400000029,
+"close_ts": 1797693303.870906,
 "features": "{\"conf\": 0.802, \"n_indep\": 1.3862943611198906, \"best_score\": 0.6829999999999999, \"avg_score\": 0.57025, \"size\": 7, \"rival\": 0, \"early\": 2.1194585794469067, \"price\": 0.6400000072}",
 "p_model": null,
 "ev": null
