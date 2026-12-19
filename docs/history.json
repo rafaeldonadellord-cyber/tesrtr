@@ -58,10 +58,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797651943.2765872,
 "game_start": 1797638400.0,
 "close": 0.54,
 "close_ts": 1797638165.479967,
@@ -185,10 +185,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797651942.7749183,
 "game_start": 1797638400.0,
 "close": 0.46,
 "close_ts": 1797638165.479967,
