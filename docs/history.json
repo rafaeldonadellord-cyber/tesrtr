@@ -1,5 +1,40 @@
 [
 {
+"id": "nba-chi-dal-2026-12-19|643612717970844616333027375384405552806535753087823696393203677172126973953",
+"created": 1797727885.9929,
+"title": "Bulls vs. Mavericks",
+"outcome": "Mavericks",
+"token": "643612717970844616333027375384405552806535753087823696393203677172126973953",
+"cond": "0x016c459a8586560636bbca1003bf8a32a0000000000000000000000000000000",
+"entry": 0.6600000612,
+"n_wallets": 1,
+"stake": 50790.35149836,
+"confidence": 23.4,
+"details": [
+{
+"w": "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e",
+"name": "Robloxlegend2008",
+"score": 60.8,
+"stake": 50790,
+"ratio": 1.66,
+"share": 1.0,
+"winrate": 0.5285983658076682,
+"n": 1591,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797728400.0,
+"close": 0.6600000612,
+"close_ts": 1797727885.9948804,
+"features": "{\"conf\": 0.23399999999999999, \"n_indep\": 0.0, \"best_score\": 0.608, \"avg_score\": 0.608, \"size\": 0.7311832415721999, \"rival\": 0.12401401081327243, \"early\": 0.13346367160709655, \"price\": 0.6600000612}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-por-cha-2026-12-19|790549406631331178337726866101207255504320355249462644382846435641490669569",
 "created": 1797718098.7246995,
 "title": "Trail Blazers vs. Hornets",
@@ -74,8 +109,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797729600.0,
-"close": 0.6200000076,
-"close_ts": 1797718098.7270563,
+"close": 0.63,
+"close_ts": 1797727885.9948804,
 "features": "{\"conf\": 0.198, \"n_indep\": 0.0, \"best_score\": 0.43799999999999994, \"avg_score\": 0.43799999999999994, \"size\": 2.6182386555954547, \"rival\": 0.385451724324031, \"early\": 1.971864609456736, \"price\": 0.6200000009}",
 "p_model": null,
 "ev": null
@@ -109,8 +144,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797789600.0,
-"close": 0.55,
-"close_ts": 1797718098.7270563,
+"close": 0.5599999955,
+"close_ts": 1797727885.9948804,
 "features": "{\"conf\": 0.41, \"n_indep\": 0.0, \"best_score\": 0.586, \"avg_score\": 0.586, \"size\": 6.064796645911805, \"rival\": 0, \"early\": 3.1718170994558337, \"price\": 0.5199999792}",
 "p_model": null,
 "ev": null
@@ -190,8 +225,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1797775200.0,
-"close": 0.68,
-"close_ts": 1797718098.7270563,
+"close": 0.68999999,
+"close_ts": 1797727885.9948804,
 "features": "{\"conf\": 0.5, \"n_indep\": 0.6931471805599453, \"best_score\": 0.57, \"avg_score\": 0.4825, \"size\": 7, \"rival\": 0, \"early\": 2.9882544576741266, \"price\": 0.6899996696}",
 "p_model": null,
 "ev": null
@@ -220,10 +255,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 8.867919298684255,
+"settled": 1797727887.1886332,
 "game_start": 1797699600.0,
 "close": 0.5300001469,
 "close_ts": 1797693303.870906,
@@ -312,10 +347,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797727887.001999,
 "game_start": 1797712200.0,
 "close": 0.7100000032,
 "close_ts": 1797707337.3878138,
