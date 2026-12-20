@@ -1,5 +1,86 @@
 [
 {
+"id": "nba-hou-tor-2026-12-20|776325237253855332618140329263437943557519973908635424832179333674133618688",
+"created": 1797797295.0875335,
+"title": "Rockets vs. Raptors: O/U 224.5",
+"outcome": "Over",
+"token": "776325237253855332618140329263437943557519973908635424832179333674133618688",
+"cond": "0x01b7626f731647baef4b55d7ac0513d9d6000000000000000000000000000000",
+"entry": 0.48,
+"n_wallets": 1,
+"stake": 55615.00000012292,
+"confidence": 23.7,
+"details": [
+{
+"w": "0x48713ebe39923939aeb7de85b225092808b1950b",
+"name": "flimsydragon5514",
+"score": 55.5,
+"stake": 55615,
+"ratio": 1.94,
+"share": 0.94,
+"winrate": 0.47126436781609193,
+"n": 87,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797798600.0,
+"close": 0.48,
+"close_ts": 1797797295.091824,
+"features": "{\"conf\": 0.237, \"n_indep\": 0.0, \"best_score\": 0.555, \"avg_score\": 0.555, \"size\": 0.9560566524124029, \"rival\": 0.07204396473472886, \"early\": 0.3093034016317089, \"price\": 0.48}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "nba-gsw-mil-2026-12-20|708854338444120929302125306636199269966179365981801268625762715248512466945",
+"created": 1797797294.9275126,
+"title": "Warriors vs. Bucks",
+"outcome": "Bucks",
+"token": "708854338444120929302125306636199269966179365981801268625762715248512466945",
+"cond": "0x01913284b89267b2eb27afb22d554c0bbf000000000000000000000000000000",
+"entry": 0.4000000304,
+"n_wallets": 2,
+"stake": 15915.36389628083,
+"confidence": 35.3,
+"details": [
+{
+"w": "0x906fd5683ec51f215164f55b06bbee2b0f1288b4",
+"name": "Moneyloverman",
+"score": 60.1,
+"stake": 14121,
+"ratio": 0.74,
+"share": 1.0,
+"winrate": 0.7887323943661971,
+"n": 71,
+"twin": false
+},
+{
+"w": "0xbb6418f9db6d1c765965dc4c9d48cd5b4d2bdb86",
+"name": "MadridTime",
+"score": 59.9,
+"stake": 1794,
+"ratio": 54.83,
+"share": 0.89,
+"winrate": 0.4787592717464599,
+"n": 2966,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797814800.0,
+"close": 0.4000000304,
+"close_ts": 1797797295.091824,
+"features": "{\"conf\": 0.353, \"n_indep\": 0.6931471805599453, \"best_score\": 0.601, \"avg_score\": 0.6, \"size\": 5.776893568522074, \"rival\": 0.13082075989703562, \"early\": 1.768579568372246, \"price\": 0.4000000304}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nfl-no-tb-2026-12-20|480314158843451782650411734202546208648346513358929616176533679224247025664",
 "created": 1797783287.2669713,
 "title": "Spread: Buccaneers (-6.5)",
@@ -163,10 +244,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 8.51851899862827,
+"settled": 1797797296.2111976,
 "game_start": 1797775200.0,
 "close": 0.539999986,
 "close_ts": 1797765306.96963,
@@ -255,10 +336,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 6.949152622809538,
+"settled": 1797797296.0727794,
 "game_start": 1797786000.0,
 "close": 0.5099999879,
 "close_ts": 1797783287.2689786,
@@ -301,10 +382,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797797295.9360216,
 "game_start": 1797782400.0,
 "close": 0.5400000538,
 "close_ts": 1797765306.96963,
@@ -369,10 +450,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797797295.8029537,
 "game_start": 1797784200.0,
 "close": 0.5500000088,
 "close_ts": 1797783287.2689786,
@@ -415,10 +496,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797797295.6771674,
 "game_start": 1797787800.0,
 "close": 0.4699999995,
 "close_ts": 1797783287.2689786,
@@ -693,10 +774,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 4.492760562910274,
+"settled": 1797797295.3269973,
 "game_start": 1797775200.0,
 "close": 0.68,
 "close_ts": 1797765306.96963,
