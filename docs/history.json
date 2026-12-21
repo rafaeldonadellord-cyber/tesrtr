@@ -1,5 +1,75 @@
 [
 {
+"id": "epl-che-ast-2026-12-21|1243596016281077341075231010628725202106849935740360368898871238496947798016",
+"created": 1797845483.174483,
+"title": "Will Chelsea FC win on 2026-12-21?",
+"outcome": "Yes",
+"token": "1243596016281077341075231010628725202106849935740360368898871238496947798016",
+"cond": "0x02bfd9b3ecf437bdd96a7def1cdef026e1000300000000000000000000000000",
+"entry": 0.4700000444,
+"n_wallets": 1,
+"stake": 77924.01244758458,
+"confidence": 24.2,
+"details": [
+{
+"w": "0x10a6fadcbacd66330862206f6199b197e3ad4d8b",
+"name": "rabbitfoot1",
+"score": 48.6,
+"stake": 77924,
+"ratio": 274.22,
+"share": 1.0,
+"winrate": 0.5608674223755544,
+"n": 2029,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797883200.0,
+"close": 0.4700000444,
+"close_ts": 1797845483.1765697,
+"features": "{\"conf\": 0.242, \"n_indep\": 0.0, \"best_score\": 0.486, \"avg_score\": 0.486, \"size\": 7, \"rival\": 0.4048604096222837, \"early\": 2.440335969045672, \"price\": 0.4700000444}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "nfl-ne-kc-2026-12-22|657571867258677046919450736143882943091426789169545331688045469698336227329",
+"created": 1797845482.989025,
+"title": "Spread: Chiefs (-10.5)",
+"outcome": "Patriots",
+"token": "657571867258677046919450736143882943091426789169545331688045469698336227329",
+"cond": "0x01742c282542b297e9ea22f25c18063737000000000000000000000000000000",
+"entry": 0.5,
+"n_wallets": 1,
+"stake": 262516.87998888176,
+"confidence": 24.6,
+"details": [
+{
+"w": "0x5152b2e40e8e98d8b6fad95157b37b8acacb200d",
+"name": "R2D2RS",
+"score": 68.3,
+"stake": 262517,
+"ratio": 8.9,
+"share": 1.0,
+"winrate": 0.6551724137931034,
+"n": 29,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797902100.0,
+"close": 0.5,
+"close_ts": 1797845483.1765697,
+"features": "{\"conf\": 0.24600000000000002, \"n_indep\": 0.0, \"best_score\": 0.6829999999999999, \"avg_score\": 0.6829999999999999, \"size\": 3.1538053360790355, \"rival\": 0.6590052419003569, \"early\": 2.8170210412697254, \"price\": 0.5}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-ind-lac-2026-12-20|903179553373799107318457472634177277919107553623318493655500398462693801984",
 "created": 1797820161.1205611,
 "title": "Pacers vs. Clippers: O/U 226.5",
@@ -23,10 +93,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 10.833333333333336,
+"settled": 1797845484.0077536,
 "game_start": 1797822000.0,
 "close": 0.48,
 "close_ts": 1797820161.2569273,
@@ -58,10 +128,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797845483.8763697,
 "game_start": 1797811200.0,
 "close": 0.49,
 "close_ts": 1797809453.8645623,
@@ -93,10 +163,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797845483.7275107,
 "game_start": 1797811200.0,
 "close": 0.4300000114,
 "close_ts": 1797809453.8645623,
@@ -172,10 +242,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797845483.5812335,
 "game_start": 1797816000.0,
 "close": 0.5099999516,
 "close_ts": 1797809453.8645623,
@@ -253,10 +323,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797845483.4396098,
 "game_start": 1797814800.0,
 "close": 0.3300000002,
 "close_ts": 1797809453.8645623,
