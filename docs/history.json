@@ -1,5 +1,40 @@
 [
 {
+"id": "nba-ind-lac-2026-12-20|903179553373799107318457472634177277919107553623318493655500398462693801984",
+"created": 1797820161.1205611,
+"title": "Pacers vs. Clippers: O/U 226.5",
+"outcome": "Over",
+"token": "903179553373799107318457472634177277919107553623318493655500398462693801984",
+"cond": "0x01ff2e778ba55f6e8fd45e6a92aafe9dd9000000000000000000000000000000",
+"entry": 0.48,
+"n_wallets": 1,
+"stake": 48675.09330000074,
+"confidence": 19.7,
+"details": [
+{
+"w": "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e",
+"name": "Robloxlegend2008",
+"score": 60.2,
+"stake": 48675,
+"ratio": 1.61,
+"share": 0.98,
+"winrate": 0.5286153846153846,
+"n": 1625,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1797822000.0,
+"close": 0.48,
+"close_ts": 1797820161.2569273,
+"features": "{\"conf\": 0.19699999999999998, \"n_indep\": 0.0, \"best_score\": 0.602, \"avg_score\": 0.602, \"size\": 0.6870606883398924, \"rival\": 0.3177886050402466, \"early\": 0.4126392086873279, \"price\": 0.48}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-sas-nop-2026-12-20|715769958191002530182543186127165092540201748416411968378211720866216017920",
 "created": 1797809453.8633275,
 "title": "Spurs vs. Pelicans: O/U 225.5",
@@ -172,10 +207,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797820161.7391052,
 "game_start": 1797798600.0,
 "close": 0.48,
 "close_ts": 1797797295.091824,
