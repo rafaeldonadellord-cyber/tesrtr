@@ -28,8 +28,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798137000.0,
-"close": 0.7299999979,
-"close_ts": 1797926563.278255,
+"close": 0.7,
+"close_ts": 1797954409.861783,
 "features": "{\"conf\": 0.23399999999999999, \"n_indep\": 0.0, \"best_score\": 0.397, \"avg_score\": 0.397, \"size\": 4.915520900751958, \"rival\": 0, \"early\": 4.185721354681474, \"price\": 0.6600000475}",
 "p_model": null,
 "ev": null
