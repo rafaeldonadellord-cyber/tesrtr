@@ -1,5 +1,40 @@
 [
 {
+"id": "boxing-paul-doumbe-2026-12-24|778850642613670749811392627140203573099833331751499501491304721096778973184",
+"created": 1797903932.7372222,
+"title": "Boxing: Jake Paul vs. C\u00e9dric Doumb\u00e9",
+"outcome": "Paul",
+"token": "778850642613670749811392627140203573099833331751499501491304721096778973184",
+"cond": "0x01b8d057f0c4441b0fe88cca6db150620a000000000000000000000000000000",
+"entry": 0.6600000475,
+"n_wallets": 1,
+"stake": 102018.4444869628,
+"confidence": 23.4,
+"details": [
+{
+"w": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
+"name": "CUTJALENHURTS",
+"score": 39.7,
+"stake": 102018,
+"ratio": 30.18,
+"share": 1.0,
+"winrate": 0.44807427785419535,
+"n": 2908,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798137000.0,
+"close": 0.6600000475,
+"close_ts": 1797903932.7391076,
+"features": "{\"conf\": 0.23399999999999999, \"n_indep\": 0.0, \"best_score\": 0.397, \"avg_score\": 0.397, \"size\": 4.915520900751958, \"rival\": 0, \"early\": 4.185721354681474, \"price\": 0.6600000475}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "por-fam-por-2026-12-21|1143810192245996282089635452577970851314360228977415809947405967888805265920",
 "created": 1797881065.6116118,
 "title": "Will FC Porto win on 2026-12-21?",
@@ -23,10 +58,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 3.513513568298028,
+"settled": 1797903933.4022417,
 "game_start": 1797885900.0,
 "close": 0.739999997,
 "close_ts": 1797881065.6133013,
@@ -58,10 +93,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 6.1290325000000045,
+"settled": 1797903933.2769318,
 "game_start": 1797883200.0,
 "close": 0.6199999907,
 "close_ts": 1797881065.6133013,
@@ -139,10 +174,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1797903933.0425994,
 "game_start": 1797883200.0,
 "close": 0.4600000043,
 "close_ts": 1797881065.6133013,
