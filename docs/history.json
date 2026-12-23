@@ -1,5 +1,51 @@
 [
 {
+"id": "nba-cha-orl-2026-12-23|700148651517614230156477752311964515049927419158621056266461177885342302208",
+"created": 1798038357.2550175,
+"title": "Hornets vs. Magic",
+"outcome": "Hornets",
+"token": "700148651517614230156477752311964515049927419158621056266461177885342302208",
+"cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
+"entry": 0.3900001403,
+"n_wallets": 2,
+"stake": 3262.081999997453,
+"confidence": 74.7,
+"details": [
+{
+"w": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+"name": "Venusian",
+"score": 79.7,
+"stake": 1385,
+"ratio": 29.32,
+"share": 0.63,
+"winrate": 0.4940898345153664,
+"n": 2961,
+"twin": false
+},
+{
+"w": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+"name": "VeryLucky888",
+"score": 61.1,
+"stake": 1877,
+"ratio": 20.79,
+"share": 0.98,
+"winrate": 0.5448863636363637,
+"n": 1760,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798070400.0,
+"close": 0.3900001403,
+"close_ts": 1798038357.2565882,
+"features": "{\"conf\": 0.747, \"n_indep\": 0.6931471805599453, \"best_score\": 0.797, \"avg_score\": 0.7040000000000001, \"size\": 4.8738131983590876, \"rival\": 0, \"early\": 2.2926117738851444, \"price\": 0.3900001403}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nfl-hou-phi-2026-12-25|626745980688486789819103907560183962708889482153439583068744115098331643905",
 "created": 1797988796.212606,
 "title": "Texans vs. Eagles: O/U 36.5",
@@ -39,8 +85,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798161300.0,
-"close": 0.51,
-"close_ts": 1798010632.3496406,
+"close": 0.5,
+"close_ts": 1798038357.2565882,
 "features": "{\"conf\": 0.313, \"n_indep\": 0.6931471805599453, \"best_score\": 0.644, \"avg_score\": 0.5205000000000001, \"size\": 4.0798047546352585, \"rival\": 0.5263851759949473, \"early\": 3.890139676873256, \"price\": 0.49}",
 "p_model": null,
 "ev": null
@@ -247,8 +293,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798137000.0,
-"close": 0.7000000017,
-"close_ts": 1798010632.3496406,
+"close": 0.7,
+"close_ts": 1798038357.2565882,
 "features": "{\"conf\": 0.23399999999999999, \"n_indep\": 0.0, \"best_score\": 0.397, \"avg_score\": 0.397, \"size\": 4.915520900751958, \"rival\": 0, \"early\": 4.185721354681474, \"price\": 0.6600000475}",
 "p_model": null,
 "ev": null
