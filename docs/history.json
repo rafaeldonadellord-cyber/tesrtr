@@ -1,5 +1,51 @@
 [
 {
+"id": "nba-min-mil-2026-12-23|604869375851695396005996344775596377596163376469229181407988294001211998208",
+"created": 1798058227.6304028,
+"title": "Timberwolves vs. Bucks: O/U 228.5",
+"outcome": "Over",
+"token": "604869375851695396005996344775596377596163376469229181407988294001211998208",
+"cond": "0x0156580c17bc375bb708340a85e44415b0000000000000000000000000000000",
+"entry": 0.46,
+"n_wallets": 2,
+"stake": 3944.5905999211936,
+"confidence": 79.9,
+"details": [
+{
+"w": "0x52d93dcf81444f793dda7fedc370f7a35101fb1a",
+"name": "LuckyLoo",
+"score": 85.6,
+"stake": 1028,
+"ratio": 29.07,
+"share": 0.71,
+"winrate": 0.5198675496688742,
+"n": 2718,
+"twin": false
+},
+{
+"w": "0x32bb3f0f842da76d3c3bba7d6d76376334733c1a",
+"name": "Limousin",
+"score": 71.2,
+"stake": 2917,
+"ratio": 64.37,
+"share": 0.62,
+"winrate": 0.49478290138000675,
+"n": 2971,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798074000.0,
+"close": 0.46,
+"close_ts": 1798058227.63243,
+"features": "{\"conf\": 0.799, \"n_indep\": 0.6931471805599453, \"best_score\": 0.856, \"avg_score\": 0.784, \"size\": 6.0083165637349865, \"rival\": 0, \"early\": 1.6829139578354155, \"price\": 0.46}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-cha-orl-2026-12-23|700148651517614230156477752311964515049927419158621056266461177885342302208",
 "created": 1798038357.2550175,
 "title": "Hornets vs. Magic",
@@ -39,8 +85,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798070400.0,
-"close": 0.3900001403,
-"close_ts": 1798038357.2565882,
+"close": 0.39,
+"close_ts": 1798058227.63243,
 "features": "{\"conf\": 0.747, \"n_indep\": 0.6931471805599453, \"best_score\": 0.797, \"avg_score\": 0.7040000000000001, \"size\": 4.8738131983590876, \"rival\": 0, \"early\": 2.2926117738851444, \"price\": 0.3900001403}",
 "p_model": null,
 "ev": null
@@ -85,8 +131,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798161300.0,
-"close": 0.5,
-"close_ts": 1798038357.2565882,
+"close": 0.5100000535,
+"close_ts": 1798058227.63243,
 "features": "{\"conf\": 0.313, \"n_indep\": 0.6931471805599453, \"best_score\": 0.644, \"avg_score\": 0.5205000000000001, \"size\": 4.0798047546352585, \"rival\": 0.5263851759949473, \"early\": 3.890139676873256, \"price\": 0.49}",
 "p_model": null,
 "ev": null
@@ -293,8 +339,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798137000.0,
-"close": 0.7,
-"close_ts": 1798038357.2565882,
+"close": 0.7099999503,
+"close_ts": 1798058227.63243,
 "features": "{\"conf\": 0.23399999999999999, \"n_indep\": 0.0, \"best_score\": 0.397, \"avg_score\": 0.397, \"size\": 4.915520900751958, \"rival\": 0, \"early\": 4.185721354681474, \"price\": 0.6600000475}",
 "p_model": null,
 "ev": null
