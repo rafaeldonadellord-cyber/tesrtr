@@ -23,10 +23,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798095176.184882,
 "game_start": 1798074000.0,
 "close": 0.5100000161,
 "close_ts": 1798073377.4912848,
@@ -69,10 +69,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798095176.0417247,
 "game_start": 1798081200.0,
 "close": 0.53,
 "close_ts": 1798073377.4912848,
@@ -161,10 +161,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798095175.7325926,
 "game_start": 1798074000.0,
 "close": 0.49,
 "close_ts": 1798073377.4912848,
@@ -207,10 +207,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 15.641016416834347,
+"settled": 1798095175.6015322,
 "game_start": 1798070400.0,
 "close": 0.39,
 "close_ts": 1798058227.63243,
@@ -258,8 +258,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798161300.0,
-"close": 0.5499999996,
-"close_ts": 1798073377.4912848,
+"close": 0.5400000002,
+"close_ts": 1798095174.7475097,
 "features": "{\"conf\": 0.313, \"n_indep\": 0.6931471805599453, \"best_score\": 0.644, \"avg_score\": 0.5205000000000001, \"size\": 4.0798047546352585, \"rival\": 0.5263851759949473, \"early\": 3.890139676873256, \"price\": 0.49}",
 "p_model": null,
 "ev": null
@@ -466,8 +466,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798137000.0,
-"close": 0.71,
-"close_ts": 1798073377.4912848,
+"close": 0.710000001,
+"close_ts": 1798095174.7475097,
 "features": "{\"conf\": 0.23399999999999999, \"n_indep\": 0.0, \"best_score\": 0.397, \"avg_score\": 0.397, \"size\": 4.915520900751958, \"rival\": 0, \"early\": 4.185721354681474, \"price\": 0.6600000475}",
 "p_model": null,
 "ev": null
