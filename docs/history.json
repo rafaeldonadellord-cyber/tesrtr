@@ -1,5 +1,62 @@
 [
 {
+"id": "epl-new-mac-2026-12-26|1345599140420814031698883637682130666570034791301749480637948505089430782465",
+"created": 1798303029.7945113,
+"title": "Will Manchester City FC win on 2026-12-26?",
+"outcome": "No",
+"token": "1345599140420814031698883637682130666570034791301749480637948505089430782465",
+"cond": "0x02f995061480828c01525cf1afc6acfb21000300000000000000000000000200",
+"entry": 0.5,
+"n_wallets": 3,
+"stake": 11319.082300244274,
+"confidence": 76.0,
+"details": [
+{
+"w": "0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495",
+"name": "0x99F0d31fdced5B3A0e5Ee2867730A6644a6C9495-1779037126382",
+"score": 71.5,
+"stake": 2556,
+"ratio": 69.01,
+"share": 0.79,
+"winrate": 0.5406824146981627,
+"n": 1524,
+"twin": false
+},
+{
+"w": "0x32bb3f0f842da76d3c3bba7d6d76376334733c1a",
+"name": "Limousin",
+"score": 60.0,
+"stake": 5253,
+"ratio": 94.96,
+"share": 0.8,
+"winrate": 0.4964634557089929,
+"n": 2969,
+"twin": false
+},
+{
+"w": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+"name": "VeryLucky888",
+"score": 56.2,
+"stake": 3510,
+"ratio": 46.65,
+"share": 0.8,
+"winrate": 0.5728756330894766,
+"n": 1777,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798315200.0,
+"close": 0.5,
+"close_ts": 1798303030.0063503,
+"features": "{\"conf\": 0.76, \"n_indep\": 1.0986122886681098, \"best_score\": 0.715, \"avg_score\": 0.6256666666666666, \"size\": 6.569248029867182, \"rival\": 0.10895406248025825, \"early\": 1.4771885857819385, \"price\": 0.5}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "epl-hul-liv-2026-12-26|1111307164614290040793870950136910544279371128983467248334815577603603169792",
 "created": 1798280649.7563138,
 "title": "Will Liverpool FC win on 2026-12-26?",
@@ -28,8 +85,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798306200.0,
-"close": 0.65,
-"close_ts": 1798280649.9875023,
+"close": 0.6099999908,
+"close_ts": 1798303030.0063503,
 "features": "{\"conf\": 0.365, \"n_indep\": 0.0, \"best_score\": 0.56, \"avg_score\": 0.56, \"size\": 7, \"rival\": 0.09714705642967537, \"early\": 2.0915294270318854, \"price\": 0.65}",
 "p_model": null,
 "ev": null
