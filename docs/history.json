@@ -1,5 +1,40 @@
 [
 {
+"id": "epl-hul-liv-2026-12-26|1111307164614290040793870950136910544279371128983467248334815577603603169792",
+"created": 1798280649.7563138,
+"title": "Will Liverpool FC win on 2026-12-26?",
+"outcome": "Yes",
+"token": "1111307164614290040793870950136910544279371128983467248334815577603603169792",
+"cond": "0x0274fa41b3f1775e57c35ca75f459c638d000300000000000000000000000200",
+"entry": 0.65,
+"n_wallets": 1,
+"stake": 238684.82950621314,
+"confidence": 36.5,
+"details": [
+{
+"w": "0xd29312e2446a746bbd94408e1c475f1ec6d7d683",
+"name": "Kyn008",
+"score": 56.0,
+"stake": 238685,
+"ratio": 229.03,
+"share": 0.63,
+"winrate": 0.49247491638795987,
+"n": 1196,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798306200.0,
+"close": 0.65,
+"close_ts": 1798280649.9875023,
+"features": "{\"conf\": 0.365, \"n_indep\": 0.0, \"best_score\": 0.56, \"avg_score\": 0.56, \"size\": 7, \"rival\": 0.09714705642967537, \"early\": 2.0915294270318854, \"price\": 0.65}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-phi-lal-2026-12-25|475700295310193582035734512547827396445225861967295943855034406762935484417",
 "created": 1798227274.5978434,
 "title": "76ers vs. Lakers: O/U 220.5",
@@ -58,10 +93,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 9.607850000002403,
+"settled": 1798280650.483538,
 "game_start": 1798246800.0,
 "close": 0.51,
 "close_ts": 1798241759.8662562,
