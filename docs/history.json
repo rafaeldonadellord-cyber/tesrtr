@@ -1,5 +1,51 @@
 [
 {
+"id": "nba-bkn-por-2026-12-29|581994994303235603461376583896310595735916767755134522139338222884616142848",
+"created": 1798566533.3145442,
+"title": "Spread: Trail Blazers (-8.5)",
+"outcome": "Trail Blazers",
+"token": "581994994303235603461376583896310595735916767755134522139338222884616142848",
+"cond": "0x014965c2201976545256f9d4058095feb4000000000000000000000000000000",
+"entry": 0.5199999541,
+"n_wallets": 2,
+"stake": 2393.376800039521,
+"confidence": 45.5,
+"details": [
+{
+"w": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+"name": "Venusian",
+"score": 50.7,
+"stake": 1204,
+"ratio": 29.74,
+"share": 0.75,
+"winrate": 0.49899193548387094,
+"n": 2976,
+"twin": false
+},
+{
+"w": "0xbb6418f9db6d1c765965dc4c9d48cd5b4d2bdb86",
+"name": "MadridTime",
+"score": 39.8,
+"stake": 1190,
+"ratio": 31.74,
+"share": 0.77,
+"winrate": 0.49797979797979797,
+"n": 2970,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798599600.0,
+"close": 0.5199999541,
+"close_ts": 1798566533.3163207,
+"features": "{\"conf\": 0.455, \"n_indep\": 0.6931471805599453, \"best_score\": 0.507, \"avg_score\": 0.4525, \"size\": 4.988230223060457, \"rival\": 0, \"early\": 2.3209347440929955, \"price\": 0.5199999541}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "epl-hul-lee-2026-12-29|997492984219376252236623171951084049011405087356151970548681676549567545857",
 "created": 1798538494.8889067,
 "title": "Will Leeds United FC win on 2026-12-29?",
@@ -28,8 +74,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798572600.0,
-"close": 0.4599999986,
-"close_ts": 1798538494.8907504,
+"close": 0.4799999846,
+"close_ts": 1798566533.3163207,
 "features": "{\"conf\": 0.309, \"n_indep\": 0.0, \"best_score\": 0.508, \"avg_score\": 0.508, \"size\": 4.643278996311979, \"rival\": 0.18155918003808047, \"early\": 2.348861812568863, \"price\": 0.4599999986}",
 "p_model": null,
 "ev": null
@@ -615,8 +661,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798989300.0,
-"close": 0.6300000407,
-"close_ts": 1798538494.8907504,
+"close": 0.62,
+"close_ts": 1798566533.3163207,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
