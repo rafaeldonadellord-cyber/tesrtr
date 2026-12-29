@@ -1,5 +1,40 @@
 [
 {
+"id": "nba-mia-dal-2026-12-29|862081451599925921725152077344167430754409267887181723080542068657897865217",
+"created": 1798584766.0567052,
+"title": "Spread: Heat (-2.5)",
+"outcome": "Mavericks",
+"token": "862081451599925921725152077344167430754409267887181723080542068657897865217",
+"cond": "0x01e7ebba3a07b0f088ead393c49f08e77d000000000000000000000000000000",
+"entry": 0.52,
+"n_wallets": 1,
+"stake": 23579.048100204007,
+"confidence": 12.1,
+"details": [
+{
+"w": "0xf5592765133941c40c77e52bc56bbe7ec167f462",
+"name": "0xf5592765133941c40C77e52Bc56bbe7EC167F462-1755612447740",
+"score": 40.9,
+"stake": 23579,
+"ratio": 1.2,
+"share": 1.0,
+"winrate": 0.5393258426966292,
+"n": 445,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798592400.0,
+"close": 0.52,
+"close_ts": 1798584766.0579052,
+"features": "{\"conf\": 0.121, \"n_indep\": 0.0, \"best_score\": 0.409, \"avg_score\": 0.409, \"size\": 0.2630344058337938, \"rival\": 0.30119494095150523, \"early\": 1.1380060009911044, \"price\": 0.52}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-bkn-por-2026-12-29|581994994303235603461376583896310595735916767755134522139338222884616142848",
 "created": 1798566533.3145442,
 "title": "Spread: Trail Blazers (-8.5)",
@@ -39,8 +74,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798599600.0,
-"close": 0.5199999541,
-"close_ts": 1798566533.3163207,
+"close": 0.52,
+"close_ts": 1798584766.0579052,
 "features": "{\"conf\": 0.455, \"n_indep\": 0.6931471805599453, \"best_score\": 0.507, \"avg_score\": 0.4525, \"size\": 4.988230223060457, \"rival\": 0, \"early\": 2.3209347440929955, \"price\": 0.5199999541}",
 "p_model": null,
 "ev": null
@@ -69,10 +104,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798584767.23357,
 "game_start": 1798572600.0,
 "close": 0.4799999846,
 "close_ts": 1798566533.3163207,
@@ -661,8 +696,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798989300.0,
-"close": 0.62,
-"close_ts": 1798566533.3163207,
+"close": 0.6,
+"close_ts": 1798584766.0579052,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
