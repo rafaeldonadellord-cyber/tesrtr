@@ -1,5 +1,40 @@
 [
 {
+"id": "0x030af57df6d71263cc762b3a97415b7a1b0000000000000000000000000000|1376301340241179262126036295541935124194058493694038431854973001449225584641",
+"created": 1798628059.9559731,
+"title": "Nets vs. Trail Blazers AND Rockets vs. Lakers",
+"outcome": "",
+"token": "1376301340241179262126036295541935124194058493694038431854973001449225584641",
+"cond": "0x030af57df6d71263cc762b3a97415b7a1b0000000000000000000000000000",
+"entry": 0.2030000214,
+"n_wallets": 1,
+"stake": 96400.0,
+"confidence": 30.6,
+"details": [
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 43.7,
+"stake": 96400,
+"ratio": 25.47,
+"share": 1.0,
+"winrate": 0.45977404998288257,
+"n": 2921,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": null,
+"close": 0.2030000214,
+"close_ts": 1798628059.9559731,
+"features": "{\"conf\": 0.306, \"n_indep\": 0.0, \"best_score\": 0.43700000000000006, \"avg_score\": 0.43700000000000006, \"size\": 4.67072705449947, \"rival\": 0, \"early\": 2.5649493574615367, \"price\": 0.2030000214}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "0x03421d887243b4b10e95a9feff177a039c0000000000000000000000000000|1473754281255430001512555033677337805591290343739628789514241876144257236993",
 "created": 1798600580.2164013,
 "title": "Clippers vs. Pacers AND Magic vs. Hornets AND Spurs vs. Grizzlies",
@@ -69,10 +104,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798628063.432476,
 "game_start": 1798601400.0,
 "close": 0.5200000015,
 "close_ts": 1798600582.4525907,
@@ -104,10 +139,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 9.23076923076923,
+"settled": 1798628063.2633183,
 "game_start": 1798592400.0,
 "close": 0.52,
 "close_ts": 1798584766.0579052,
@@ -150,10 +185,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 9.230770928254588,
+"settled": 1798628063.0949378,
 "game_start": 1798599600.0,
 "close": 0.52,
 "close_ts": 1798584766.0579052,
@@ -778,7 +813,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798600582.4525907,
+"close_ts": 1798628062.1755612,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
