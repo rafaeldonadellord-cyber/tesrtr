@@ -1,5 +1,40 @@
 [
 {
+"id": "nba-phi-phx-2026-12-30|596588597771804483319283845679337514165357851882728432147447182792012595201",
+"created": 1798674093.7209735,
+"title": "76ers vs. Suns",
+"outcome": "Suns",
+"token": "596588597771804483319283845679337514165357851882728432147447182792012595201",
+"cond": "0x0151a83cf67d717a7287ada76ccbbbef17000000000000000000000000000000",
+"entry": 0.6199999864,
+"n_wallets": 1,
+"stake": 30499.99999948535,
+"confidence": 14.3,
+"details": [
+{
+"w": "0xf5592765133941c40c77e52bc56bbe7ec167f462",
+"name": "0xf5592765133941c40C77e52Bc56bbe7EC167F462-1755612447740",
+"score": 38.9,
+"stake": 30500,
+"ratio": 1.57,
+"share": 1.0,
+"winrate": 0.5359477124183006,
+"n": 459,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798682400.0,
+"close": 0.6199999864,
+"close_ts": 1798674093.907978,
+"features": "{\"conf\": 0.14300000000000002, \"n_indep\": 0.0, \"best_score\": 0.389, \"avg_score\": 0.389, \"size\": 0.6507645591169023, \"rival\": 0.0610571774427016, \"early\": 1.196132064783898, \"price\": 0.6199999864}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "scop-kil-fal-2026-12-30|1353835261851623868677846606231880275321405813142083867965017203534070808576",
 "created": 1798654641.3870232,
 "title": "Will Kilmarnock FC win on 2026-12-30?",
@@ -34,10 +69,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 12.727274338843092,
+"settled": 1798674095.2111337,
 "game_start": 1798659900.0,
 "close": 0.4399999688,
 "close_ts": 1798654643.4099545,
@@ -91,10 +126,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 10.0,
+"settled": 1798674095.1017008,
 "game_start": 1798659000.0,
 "close": 0.5,
 "close_ts": 1798654643.4099545,
@@ -148,10 +183,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 1.0,
+"profit": 5.625,
+"settled": 1798674094.9955833,
 "game_start": 1798659000.0,
 "close": 0.64,
 "close_ts": 1798654643.4099545,
@@ -973,7 +1008,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798654643.4099545,
+"close_ts": 1798674093.907978,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
