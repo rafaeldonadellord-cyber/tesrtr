@@ -1,5 +1,75 @@
 [
 {
+"id": "nba-phi-mil-2027-01-01|861656949520967906491850752497754856058625985926018005794536651347780960256",
+"created": 1798841811.161049,
+"title": "76ers vs. Bucks",
+"outcome": "76ers",
+"token": "861656949520967906491850752497754856058625985926018005794536651347780960256",
+"cond": "0x01e7ae3891c7f4fc2ba327d818ddba18b7000000000000000000000000000000",
+"entry": 0.8200000062,
+"n_wallets": 1,
+"stake": 26610.9613,
+"confidence": 26.5,
+"details": [
+{
+"w": "0xc78ef957a12f8f4aa1d055c782bee5a4d9ead6ff",
+"name": "pluckybobcat7488",
+"score": 37.9,
+"stake": 26611,
+"ratio": 101.43,
+"share": 0.99,
+"winrate": 0.48528449967298887,
+"n": 1529,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798851600.0,
+"close": 0.8200000062,
+"close_ts": 1798841811.162771,
+"features": "{\"conf\": 0.265, \"n_indep\": 0.0, \"best_score\": 0.379, \"avg_score\": 0.379, \"size\": 6.664340611839809, \"rival\": 0, \"early\": 1.3134876003329188, \"price\": 0.8200000062}",
+"p_model": null,
+"ev": null
+},
+{
+"id": "nba-orl-det-2027-01-01|835109101254978838576245973105623443917906910593876402981133101088622247937",
+"created": 1798841810.9922707,
+"title": "Magic vs. Pistons",
+"outcome": "Pistons",
+"token": "835109101254978838576245973105623443917906910593876402981133101088622247937",
+"cond": "0x01d8a7ae2611360bd2f69e59452a00e55f000000000000000000000000000000",
+"entry": 0.6999999895,
+"n_wallets": 1,
+"stake": 61211.0983351,
+"confidence": 17.5,
+"details": [
+{
+"w": "0xf5592765133941c40c77e52bc56bbe7ec167f462",
+"name": "0xf5592765133941c40C77e52Bc56bbe7EC167F462-1755612447740",
+"score": 36.7,
+"stake": 61211,
+"ratio": 3.21,
+"share": 0.85,
+"winrate": 0.5281837160751566,
+"n": 479,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798849800.0,
+"close": 0.6999999895,
+"close_ts": 1798841811.162771,
+"features": "{\"conf\": 0.175, \"n_indep\": 0.0, \"best_score\": 0.36700000000000005, \"avg_score\": 0.36700000000000005, \"size\": 1.6825732973475784, \"rival\": 0.13454192169600684, \"early\": 1.1691231938406892, \"price\": 0.6999999895}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "epl-bri-mun-2027-01-02|1076525586951806715637262224181201142332841790184432314538007103382919053825",
 "created": 1798819888.2955873,
 "title": "Will Manchester United FC win on 2027-01-02?",
@@ -39,8 +109,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798893000.0,
-"close": 0.7699999979,
-"close_ts": 1798819888.4651465,
+"close": 0.7600000077,
+"close_ts": 1798841811.162771,
 "features": "{\"conf\": 0.441, \"n_indep\": 0.6931471805599453, \"best_score\": 0.39899999999999997, \"avg_score\": 0.39049999999999996, \"size\": 6.765004246250036, \"rival\": 0, \"early\": 3.0591204511737726, \"price\": 0.7699999979}",
 "p_model": null,
 "ev": null
@@ -80,10 +150,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798841813.047268,
 "game_start": 1798833600.0,
 "close": 0.48,
 "close_ts": 1798819888.4651465,
@@ -1262,7 +1332,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798819888.4651465,
+"close_ts": 1798841811.162771,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
