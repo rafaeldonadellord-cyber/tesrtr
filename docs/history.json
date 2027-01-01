@@ -1,5 +1,51 @@
 [
 {
+"id": "epl-lee-eve-2027-01-01|1142086405022470767336262098991383420246360950658662331540176830537719087105",
+"created": 1798789996.5011137,
+"title": "Will Leeds United FC win on 2027-01-01?",
+"outcome": "No",
+"token": "1142086405022470767336262098991383420246360950658662331540176830537719087105",
+"cond": "0x028665e32e66f255c235af2abd2afb7504000300000000000000000000000000",
+"entry": 0.4600001175,
+"n_wallets": 2,
+"stake": 9142.320094975876,
+"confidence": 69.9,
+"details": [
+{
+"w": "0x52d93dcf81444f793dda7fedc370f7a35101fb1a",
+"name": "LuckyLoo",
+"score": 69.0,
+"stake": 5389,
+"ratio": 155.82,
+"share": 1.0,
+"winrate": 0.5290718671000361,
+"n": 2769,
+"twin": false
+},
+{
+"w": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+"name": "VeryLucky888",
+"score": 59.7,
+"stake": 3753,
+"ratio": 37.26,
+"share": 0.84,
+"winrate": 0.55800792303339,
+"n": 1767,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798833600.0,
+"close": 0.4600001175,
+"close_ts": 1798789997.042763,
+"features": "{\"conf\": 0.6990000000000001, \"n_indep\": 0.6931471805599453, \"best_score\": 0.69, \"avg_score\": 0.6435, \"size\": 7, \"rival\": 0, \"early\": 2.5735341733300565, \"price\": 0.4600001175}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "cfb-iowa-nd-2027-01-01|685928828056316639695114994598168334624198547640460236886739137128564785153",
 "created": 1798764710.0923226,
 "title": "Spread: Notre Dame (-10.5)",
@@ -28,8 +74,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798822800.0,
-"close": 0.52,
-"close_ts": 1798764710.0949054,
+"close": 0.5299999587,
+"close_ts": 1798789997.042763,
 "features": "{\"conf\": 0.23600000000000002, \"n_indep\": 0.0, \"best_score\": 0.687, \"avg_score\": 0.687, \"size\": 1.070389327891398, \"rival\": 0.3601422249395603, \"early\": 2.84118650120158, \"price\": 0.52}",
 "p_model": null,
 "ev": null
@@ -58,10 +104,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798789999.0955107,
 "game_start": 1798758000.0,
 "close": 0.55,
 "close_ts": 1798745247.2463977,
@@ -150,10 +196,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798789998.9208782,
 "game_start": 1798768800.0,
 "close": 0.5599999983,
 "close_ts": 1798764710.0949054,
@@ -1170,7 +1216,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798764710.0949054,
+"close_ts": 1798789997.042763,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
