@@ -1,5 +1,51 @@
 [
 {
+"id": "epl-bri-mun-2027-01-02|1076525586951806715637262224181201142332841790184432314538007103382919053825",
+"created": 1798819888.2955873,
+"title": "Will Manchester United FC win on 2027-01-02?",
+"outcome": "No",
+"token": "1076525586951806715637262224181201142332841790184432314538007103382919053825",
+"cond": "0x02614ab948f1d89d143199ba44bc4c4209000300000000000000000000000200",
+"entry": 0.7699999979,
+"n_wallets": 2,
+"stake": 6200.019992049455,
+"confidence": 44.1,
+"details": [
+{
+"w": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+"name": "Venusian",
+"score": 39.9,
+"stake": 2458,
+"ratio": 66.55,
+"share": 1.0,
+"winrate": 0.4966261808367072,
+"n": 2964,
+"twin": false
+},
+{
+"w": "0xbb6418f9db6d1c765965dc4c9d48cd5b4d2bdb86",
+"name": "MadridTime",
+"score": 38.2,
+"stake": 3742,
+"ratio": 108.76,
+"share": 0.81,
+"winrate": 0.5006752194463201,
+"n": 2962,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798893000.0,
+"close": 0.7699999979,
+"close_ts": 1798819888.4651465,
+"features": "{\"conf\": 0.441, \"n_indep\": 0.6931471805599453, \"best_score\": 0.39899999999999997, \"avg_score\": 0.39049999999999996, \"size\": 6.765004246250036, \"rival\": 0, \"early\": 3.0591204511737726, \"price\": 0.7699999979}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "epl-lee-eve-2027-01-01|1142086405022470767336262098991383420246360950658662331540176830537719087105",
 "created": 1798789996.5011137,
 "title": "Will Leeds United FC win on 2027-01-01?",
@@ -39,8 +85,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798833600.0,
-"close": 0.4600001175,
-"close_ts": 1798789997.042763,
+"close": 0.48,
+"close_ts": 1798819888.4651465,
 "features": "{\"conf\": 0.6990000000000001, \"n_indep\": 0.6931471805599453, \"best_score\": 0.69, \"avg_score\": 0.6435, \"size\": 7, \"rival\": 0, \"early\": 2.5735341733300565, \"price\": 0.4600001175}",
 "p_model": null,
 "ev": null
@@ -74,8 +120,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798822800.0,
-"close": 0.5299999587,
-"close_ts": 1798789997.042763,
+"close": 0.5,
+"close_ts": 1798819888.4651465,
 "features": "{\"conf\": 0.23600000000000002, \"n_indep\": 0.0, \"best_score\": 0.687, \"avg_score\": 0.687, \"size\": 1.070389327891398, \"rival\": 0.3601422249395603, \"early\": 2.84118650120158, \"price\": 0.52}",
 "p_model": null,
 "ev": null
@@ -1216,7 +1262,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798789997.042763,
+"close_ts": 1798819888.4651465,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
