@@ -1,5 +1,40 @@
 [
 {
+"id": "cfb-iowa-nd-2027-01-01|685928828056316639695114994598168334624198547640460236886739137128564785153",
+"created": 1798764710.0923226,
+"title": "Spread: Notre Dame (-10.5)",
+"outcome": "Iowa",
+"token": "685928828056316639695114994598168334624198547640460236886739137128564785153",
+"cond": "0x018438d2479410a8a181599171d97c6051000000000000000000000000000000",
+"entry": 0.52,
+"n_wallets": 1,
+"stake": 56949.33439968037,
+"confidence": 23.6,
+"details": [
+{
+"w": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
+"name": "sinasinner",
+"score": 68.7,
+"stake": 56949,
+"ratio": 2.1,
+"share": 1.0,
+"winrate": 0.48518518518518516,
+"n": 270,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": 1798822800.0,
+"close": 0.52,
+"close_ts": 1798764710.0949054,
+"features": "{\"conf\": 0.23600000000000002, \"n_indep\": 0.0, \"best_score\": 0.687, \"avg_score\": 0.687, \"size\": 1.070389327891398, \"rival\": 0.3601422249395603, \"early\": 2.84118650120158, \"price\": 0.52}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nhl-col-utah-2026-12-31|831362754971913138907878493200979331793582059803350366584256440811797872640",
 "created": 1798745247.2447693,
 "title": "Colorado Avalanche vs. Utah",
@@ -69,10 +104,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798764711.5917237,
 "game_start": 1798747200.0,
 "close": 0.53,
 "close_ts": 1798745247.2463977,
@@ -120,8 +155,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798768800.0,
-"close": 0.559999986,
-"close_ts": 1798745247.2463977,
+"close": 0.5599999983,
+"close_ts": 1798764710.0949054,
 "features": "{\"conf\": 0.5379999999999999, \"n_indep\": 0.6931471805599453, \"best_score\": 0.7190000000000001, \"avg_score\": 0.6455000000000001, \"size\": 3.9212458885855885, \"rival\": 0, \"early\": 2.0205687250755022, \"price\": 0.559999986}",
 "p_model": null,
 "ev": null
@@ -1135,7 +1170,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798745247.2463977,
+"close_ts": 1798764710.0949054,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
