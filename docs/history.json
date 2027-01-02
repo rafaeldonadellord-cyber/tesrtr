@@ -1,5 +1,40 @@
 [
 {
+"id": "0x03e750c16647268dcd9f52105d46b57bb60000000000000000000000000000|1765637571462179360274345588269797653091905658248798965194302862246711132161",
+"created": 1798857795.0851114,
+"title": "Clippers vs. Raptors AND Magic vs. Pistons AND 76ers vs. Bucks",
+"outcome": "",
+"token": "1765637571462179360274345588269797653091905658248798965194302862246711132161",
+"cond": "0x03e750c16647268dcd9f52105d46b57bb60000000000000000000000000000",
+"entry": 0.777584,
+"n_wallets": 1,
+"stake": 336157.02509357035,
+"confidence": 30.7,
+"details": [
+{
+"w": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+"name": "0x2c335066FE58fe9237c3d3Dc7b275C2a034a0563-1759935795465",
+"score": 43.9,
+"stake": 336157,
+"ratio": 88.82,
+"share": 1.0,
+"winrate": 0.46401644962302946,
+"n": 2918,
+"twin": false
+}
+],
+"status": "open",
+"final": null,
+"profit": null,
+"settled": null,
+"game_start": null,
+"close": 0.777584,
+"close_ts": 1798857795.0851114,
+"features": "{\"conf\": 0.307, \"n_indep\": 0.0, \"best_score\": 0.439, \"avg_score\": 0.439, \"size\": 6.472812666192388, \"rival\": 0, \"early\": 2.5649493574615367, \"price\": 0.777584}",
+"p_model": null,
+"ev": null
+},
+{
 "id": "nba-phi-mil-2027-01-01|861656949520967906491850752497754856058625985926018005794536651347780960256",
 "created": 1798841811.161049,
 "title": "76ers vs. Bucks",
@@ -109,8 +144,8 @@
 "profit": null,
 "settled": null,
 "game_start": 1798893000.0,
-"close": 0.7600000077,
-"close_ts": 1798841811.162771,
+"close": 0.76,
+"close_ts": 1798857795.402345,
 "features": "{\"conf\": 0.441, \"n_indep\": 0.6931471805599453, \"best_score\": 0.39899999999999997, \"avg_score\": 0.39049999999999996, \"size\": 6.765004246250036, \"rival\": 0, \"early\": 3.0591204511737726, \"price\": 0.7699999979}",
 "p_model": null,
 "ev": null
@@ -185,10 +220,10 @@
 "twin": false
 }
 ],
-"status": "open",
-"final": null,
-"profit": null,
-"settled": null,
+"status": "done",
+"final": 0.0,
+"profit": -10.0,
+"settled": 1798857797.6376376,
 "game_start": 1798822800.0,
 "close": 0.5,
 "close_ts": 1798819888.4651465,
@@ -1332,7 +1367,7 @@
 "settled": null,
 "game_start": 1798989300.0,
 "close": 0.6,
-"close_ts": 1798841811.162771,
+"close_ts": 1798857795.402345,
 "features": "{\"conf\": 0.251, \"n_indep\": 0.0, \"best_score\": 0.609, \"avg_score\": 0.609, \"size\": 2.9411063109464313, \"rival\": 0.5230726404825805, \"early\": 4.290459441148391, \"price\": 0.5500000046}",
 "p_model": null,
 "ev": null
